@@ -8,10 +8,10 @@ export const restaurant = {
   locale: 'es-PY',
   currency: 'PYG',
   currencyLabel: 'G$',
-  delivery: { minimum: 5000, maximum: 10000 },
+  delivery: { minimum: 5000, maximum: 15000 },
   timeZone: 'America/Asuncion',
   // ISO weekdays, Monday = 1. One continuous same-day shift.
-  hours: { firstDay: 2, lastDay: 6, start: '19:00', end: '22:00' },
+  hours: { firstDay: 3, lastDay: 6, start: '19:00', end: '22:00' },
 } as const
 
 export const whatsappUrl = 'https://wa.me/' + restaurant.whatsapp
@@ -37,4 +37,4 @@ export function money(value: number) {
   )
 }
 export const deliveryEstimate =
-  money(restaurant.delivery.minimum) + ' – ' + money(restaurant.delivery.maximum)
+  money(restaurant.delivery.minimum) + ' a ' + money(restaurant.delivery.maximum)
