@@ -1,0 +1,72 @@
+# Orient Food SPA
+
+A mobile-first Japanese restaurant menu for Orient Food in Curuguaty, Paraguay. Customers can assemble a pickup or delivery order and review a prefilled WhatsApp message. The customer must send the message and wait for the restaurant to confirm availability and the final price.
+
+The app uses React, strict TypeScript, Vite and CSS Modules. All customer-facing copy uses Paraguayan Spanish. There is no backend, payment processing or automatic order submission.
+
+## Features
+
+- Browse 18 dishes across five categories and search names and descriptions without accents.
+- Keep cart quantities across visits and review prices in Paraguayan guaranis.
+- Choose pickup or delivery, select cash or bank transfer and request change when paying in cash.
+- Check opening hours in the restaurant’s time zone and prepare an editable WhatsApp order.
+
+## Local setup
+
+Use Node.js 22.12 or later on the 22.x line, or Node.js 24 LTS, with npm.
+
+```sh
+git clone https://github.com/tatsunorijp/OrientFoodSPA.git
+cd OrientFoodSPA
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. To test on a phone connected to the same trusted Wi-Fi network, run `npm run dev -- --host 0.0.0.0` and open the network URL displayed by Vite. Stop the server with Ctrl+C when finished.
+
+## Verification
+
+```sh
+npm run lint
+npm run format:check
+npm run typecheck
+npm test
+npx playwright install chromium webkit
+npm run test:e2e
+npm run build
+npm run preview
+```
+
+- `npm run format` applies Prettier.
+- Vitest runs the domain and React Testing Library tests next to their implementations.
+- Playwright builds the app, starts its own preview on port 4173 and exercises desktop Chromium and mobile WebKit with the device in Tokyo. Keep that port free. WhatsApp requests are intercepted locally. The tests never send messages.
+- The normal production build writes static files to `dist/`. Serve only that directory with Cloudflare Workers Static Assets when publication is approved. No service configuration or deployment is included.
+- For a clean check, copy only `src/`, `e2e/`, `index.html`, `package.json`, `package-lock.json`, `tsconfig.json`, the three tool configuration files and the Prettier settings into an empty directory. Repeat setup and verification there. Check the output for unexpected documents, original artwork or fonts. No import step or reference files are required.
+
+For a manual check, verify that the menu is always visible and all five categories start collapsed. Expand Combos using the chevron. Add two Combo Mixto orders and one Gyoza. Expect three items and G$ 230.000 after reloading. Check search with `salmon`, category changes, keyboard focus, Escape, the location reminder when switching from pickup to delivery, both payment methods and out-of-hours messaging. Review the layout on a small phone and a desktop. Check the logo, focus rings, Spanish punctuation and price formatting. Use the intercepted tests to inspect the order link without contacting the restaurant.
+
+## Editing the menu and restaurant
+
+- `src/data/catalog.ts` holds five categories and 18 products. Keep IDs unique and stable. Category numbers are zero-based indexes into the category array. Prices are whole guaranis. Each tile selects a square in the four-by-four image sheet, numbered 0 through 15 from left to right, then top to bottom. Spring roll sizes share the last image.
+- `src/data/copy.ts` and `src/data/faq.ts` contain the localized interface and FAQ. Preserve voseo and review all customer-facing text after editing.
+- Edit `orderTemplate` in `src/config/whatsapp.ts` to change the WhatsApp greeting, labels, icons, spacing and field order. Preserve the placeholder names inside braces. The line containing `{changeAmount}` is omitted unless a cash customer requests change. Keep `{notes}` directly below its heading. Both lines are omitted when notes are empty. The `{amountLabel}` placeholder displays the final total for pickup and the subtotal before delivery fees for delivery. Customers share their delivery location in the WhatsApp chat after sending the order.
+- `src/config/restaurant.ts` contains the international WhatsApp number (digits only), Instagram handle, pickup venue, location, time zone, currency and delivery estimate. The directions URL searches for the venue by name. Update the local phone formatter if the national numbering pattern changes.
+- Opening days use ISO weekdays, Monday 1 through Sunday 7, in one continuous range. Use 24-hour HH:mm strings for a single same-day shift. The opening time is inclusive and closing time exclusive. Both the visible schedule and status use this configuration. An out-of-hours warning still allows ordering.
+- `src/features/cart/` stores only product IDs and integer quantities from 1 through 99 under `orient-food-cart`. Zero removes a line. Storage failures leave the in-memory cart usable. Names, payment details and notes are never written to local storage. The subtotal uses current catalog prices and excludes delivery.
+- `src/assets/brand/` contains the transparent sRGB logo and flower exported from the supplied artwork. The original lettering is part of the logo. The site uses Georgia and system fonts. Do not add Marisa or Sofia Pro until web rights are documented. Keep any required license notices with authorized files.
+- `src/assets/images/` contains AI-generated illustrative images for the hero, preparation scene and catalog. These do not document the restaurant, its employees or actual dishes. Replace them with approved photos and update the image descriptions and footer disclosure together.
+- `src/shared/styles/tokens.css` defines the color palette, type and spacing. Feature styles live beside their components.
+
+## Before publication
+
+Treat the imported business details as provisional. Obtain restaurant approval for each item.
+
+- [ ] Actual dish and kitchen photos, usage rights and image descriptions
+- [ ] Logo proportions, colors, small-screen legibility, favicon and font permissions
+- [ ] Pickup at the Hotel Orient Palace reception, exact map pin and directions link. The current map is illustrative.
+- [ ] Introductory copy, FAQ, allergy guidance, payment terms and confirmation instructions
+- [ ] Product descriptions, portions, availability and prices
+- [ ] Tuesday through Saturday, 19:00 to 22:00 in America/Asuncion, including holiday exceptions
+- [ ] WhatsApp 595972515496 and Instagram @orientfoodcty
+- [ ] Delivery area and indicative G$ 5.000 to G$ 10.000 fee, confirmed separately by the restaurant
+- [ ] Clean installation, production build, browser tests and visual review on actual devices

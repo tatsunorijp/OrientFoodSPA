@@ -1,0 +1,24 @@
+.status,
+.warning {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+}
+.status::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+.status[data-open='true']::before {
+  background: #a9dfac;
+}
+.warning {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius);
+}

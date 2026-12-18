@@ -1,0 +1,19 @@
+node_modules/
+dist/
+preview/
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+Arquivos/
+orient-food-v0.2.html
+orient-food-conversa-codex.pdf
+PROMPT-INICIAL.md
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.local
+*.log
+*.bundle

@@ -1,0 +1,336 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  background: #111918;
+  min-height: clamp(35rem, 43vw, 42rem);
+  color: white;
+  padding-block: clamp(4rem, 5.7vw, 6rem);
+}
+.hero > img,
+.hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+.hero::after {
+  content: '';
+  background: linear-gradient(90deg, #071412e8 0%, #0c1919c9 30%, #10171685 50%, #111b1c0a 76%);
+}
+.hero :global(.eyebrow),
+.hero em,
+.strip svg,
+.location :global(.eyebrow) {
+  color: var(--color-accent);
+}
+.hero h1 {
+  font-size: clamp(3.4rem, 6.95vw, 6.2rem);
+  line-height: 1.025;
+  text-wrap: initial;
+}
+.hero em {
+  font-weight: 400;
+}
+.hero p {
+  color: var(--color-background);
+  font-size: 1.065rem;
+  max-width: 27rem;
+  margin: 1.4rem 0 1.8rem;
+  line-height: 1.65;
+}
+.hero a {
+  color: var(--color-text);
+  background: var(--color-accent);
+  padding: 0.98rem 1.45rem;
+}
+.hero a:is(:hover, :active) {
+  background: var(--color-accent-soft);
+}
+.note {
+  margin-top: 1rem;
+  letter-spacing: 0.02em;
+  color: var(--color-background);
+  font-size: 0.84rem;
+}
+.strip,
+.location,
+.footer {
+  background: var(--color-text);
+  color: white;
+}
+.strip > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-block: 1.35rem;
+}
+.strip > div > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-light);
+}
+.strip > div > div + div {
+  border-left: 1px solid #ffffff40;
+}
+.strip strong {
+  display: block;
+  color: white;
+  font-size: 0.96rem;
+}
+.about,
+.location > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+.about {
+  padding-bottom: 0;
+}
+.photo {
+  position: relative;
+}
+.photo img {
+  width: 100%;
+  aspect-ratio: 1.38;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.photo span {
+  position: absolute;
+  right: -1rem;
+  bottom: -1rem;
+  width: 7rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-accent);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 1rem;
+  outline: 1px dashed var(--color-accent-strong);
+  outline-offset: -0.55rem;
+  font: 1.12rem/1.15 var(--font-heading);
+  transform: rotate(-9deg);
+}
+.about p {
+  margin: 1.2rem 0 1.6rem;
+}
+.steps {
+  padding-bottom: var(--section-space);
+}
+.steps ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+  padding: 0;
+  list-style: none;
+  margin: 2rem 0 0;
+}
+.steps li {
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.3rem;
+}
+.steps span {
+  font: 2rem var(--font-heading);
+  color: var(--color-accent-strong);
+}
+.steps h3 {
+  margin: 0.55rem 0;
+}
+.location p,
+.footer p {
+  color: var(--color-light);
+}
+.location h2 {
+  margin-bottom: 1.1rem;
+}
+.details {
+  margin-top: 1.5rem;
+  border-top: 1px solid #ffffff44;
+  padding-top: 1.4rem;
+  display: grid;
+  gap: 1.25rem;
+}
+.details h3 {
+  margin-bottom: 0.2rem;
+}
+.map {
+  min-height: 20rem;
+  align-self: stretch;
+  background:
+    repeating-linear-gradient(32deg, transparent 0 66px, #fffaf0 67px 74px, transparent 75px 138px),
+    repeating-linear-gradient(
+      115deg,
+      transparent 0 96px,
+      #fffaf0 97px 106px,
+      transparent 107px 168px
+    ),
+    var(--color-primary-soft);
+  color: var(--color-text);
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.map > div {
+  padding: 1.55rem;
+  background: var(--color-background);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 28px #10353626;
+}
+.map svg {
+  color: var(--color-accent-strong);
+  margin: 0 auto 0.6rem;
+}
+.map p {
+  color: var(--color-text-muted);
+  margin: 0.3rem 0 1rem;
+  font-size: 0.9rem;
+}
+.faq {
+  max-width: 49rem;
+}
+.faq summary::after {
+  content: '+';
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--color-accent-strong);
+}
+.faq details[open] > summary::after {
+  content: '−';
+}
+.faq h2 {
+  margin-bottom: 1.6rem;
+}
+.faq p {
+  padding: 0 1.5rem 1.2rem 0;
+}
+.contact {
+  background: var(--color-accent);
+  padding: 3.1rem 0;
+}
+.contact > div,
+.footer > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.contact a {
+  border-color: var(--color-text);
+}
+.contact h2 {
+  font-size: clamp(2.25rem, 4vw, 3.3rem);
+}
+.contact p,
+.contact :global(.eyebrow) {
+  color: var(--color-text);
+}
+.contact p {
+  margin-top: 0.65rem;
+}
+.contact > div > div + div {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.footer {
+  padding: 2.3rem 0 calc(2.3rem + env(safe-area-inset-bottom));
+  font-size: 0.875rem;
+}
+.footer > div > div:first-child {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--color-background);
+}
+.footer p {
+  max-width: 25rem;
+}
+.footer a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 46rem) {
+  .hero {
+    min-height: 35rem;
+    align-items: end;
+    padding: 10.5rem 0 2.4rem;
+  }
+  .hero > img {
+    object-position: 70% center;
+  }
+  .hero::after {
+    background: linear-gradient(0deg, #071917fb 0%, #071917d6 44%, #081915ad 72%, #09161210 100%);
+  }
+  .hero h1 {
+    font-size: clamp(2.55rem, 11.9vw, 4.65rem);
+  }
+  .hero p {
+    font-size: 1rem;
+    margin: 1.05rem 0 1.4rem;
+  }
+  .hero :global(.eyebrow) {
+    letter-spacing: 0.105em;
+    font-size: 0.72rem;
+  }
+  .note {
+    font-size: 0.8rem;
+  }
+  .strip > div {
+    width: calc(100% - 1rem);
+    padding-block: 1rem;
+  }
+  .strip > div > div {
+    font-size: 0.75rem;
+    gap: 0.4rem;
+    text-align: center;
+    flex-direction: column;
+    justify-content: start;
+    padding-inline: 0.2rem;
+    text-wrap: balance;
+  }
+  .strip strong {
+    font-size: 0.84rem;
+  }
+  .strip svg {
+    width: 1.5rem;
+  }
+  .about,
+  .location > div,
+  .steps ol {
+    grid-template-columns: 1fr;
+  }
+  .photo span {
+    width: 5.9rem;
+    font-size: 0.92rem;
+    right: -0.4rem;
+    bottom: -0.65rem;
+  }
+  .steps ol {
+    gap: 0;
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 3.2rem 1fr;
+    padding: 1rem 0;
+  }
+  .steps span {
+    grid-row: span 2;
+    font-size: 1.65rem;
+  }
+  .steps h3 {
+    margin: 0.15rem 0 0.4rem;
+  }
+  .map {
+    min-height: 17rem;
+  }
+}

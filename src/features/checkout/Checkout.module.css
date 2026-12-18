@@ -1,0 +1,89 @@
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  font-size: 1.2rem;
+  font-weight: 750;
+  margin: 1rem 0 0.4rem;
+}
+.form p {
+  font-size: 0.875rem;
+}
+.form h3 {
+  margin: 1.4rem 0 0.75rem;
+}
+.form label,
+.form legend {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.form > label,
+.form fieldset {
+  margin: 1rem 0;
+  border: none;
+  padding: 0;
+  min-width: 0;
+}
+.form :global(.field) {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.methods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+}
+.methods label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.methods label:has(:checked) {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+}
+.methods input {
+  accent-color: var(--color-primary);
+  margin: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.form textarea {
+  resize: vertical;
+}
+.form input:disabled {
+  background: var(--color-line);
+  border-color: var(--color-line);
+  cursor: not-allowed;
+}
+.select select:invalid {
+  color: var(--color-text-muted);
+}
+.select {
+  display: block;
+  position: relative;
+}
+.select svg {
+  pointer-events: none;
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.select select {
+  appearance: none;
+  padding-right: 2.7rem;
+}
+.form button {
+  width: 100%;
+  margin-bottom: 0.7rem;
+}

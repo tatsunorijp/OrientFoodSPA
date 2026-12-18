@@ -1,0 +1,27 @@
+:root {
+  --color-primary: #007b7e;
+  --color-accent: #ffafc0;
+  --color-surface: #ffffff;
+  --color-primary-hover: #005c5f;
+  --color-primary-soft: #e5f2f2;
+  --color-accent-soft: #ffeef2;
+  --color-accent-strong: #8f304c;
+  --color-background: #fbf8f2;
+  --color-text: #103536;
+  --color-text-muted: #456263;
+  --color-line: #dadfd8;
+  --color-border: #708484;
+  --color-light: #d8e8e5;
+  --font-heading: Georgia, serif;
+  --font-body: system-ui, sans-serif;
+  --gutter: clamp(1.125rem, 4vw, 2.75rem);
+  --gap: 1rem;
+  --section-space: clamp(3rem, 6vw, 4.75rem);
+  --header-height: 5.25rem;
+  --radius: 0.4rem;
+}
+@media (max-width: 54rem) {
+  :root {
+    --header-height: 4.625rem;
+  }
+}
