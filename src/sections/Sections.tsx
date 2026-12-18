@@ -9,12 +9,6 @@ import hero from '../assets/images/sushi.jpg'
 import kitchen from '../assets/images/kitchen.jpg'
 import styles from './Sections.module.css'
 
-const highlights = [
-  ['clock', schedule.shortDays, schedule.range],
-  ['pin', copy.pickup, restaurant.pickup],
-  ['delivery', copy.delivery, copy.inCity],
-] as const
-
 export function Intro() {
   return (
     <>
@@ -31,22 +25,8 @@ export function Intro() {
             <Icon name="bag" size={20} />
             {copy.heroAction}
           </a>
-          <div className={styles.note}>{copy.heroNote}</div>
         </div>
       </section>
-      <div className={styles.strip}>
-        <div className="wrap">
-          {highlights.map(([icon, title, text]) => (
-            <div key={icon}>
-              <Icon name={icon} size={27} />
-              <div>
-                <strong>{title}</strong>
-                {text}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
       <section id="about" className={'section wrap ' + styles.about}>
         <div className={styles.photo}>
           <img loading="lazy" src={kitchen} alt={copy.kitchenImage} />
@@ -61,13 +41,6 @@ export function Intro() {
           </a>
         </div>
       </section>
-    </>
-  )
-}
-
-export function Information() {
-  return (
-    <>
       <section id="how-to-order" className={'wrap ' + styles.steps}>
         <div className="eyebrow">{copy.stepsLabel}</div>
         <h2>{copy.stepsTitle}</h2>
@@ -81,6 +54,13 @@ export function Information() {
           ))}
         </ol>
       </section>
+    </>
+  )
+}
+
+export function Information() {
+  return (
+    <>
       <section id="location" className={'section ' + styles.location}>
         <div className="wrap">
           <div>

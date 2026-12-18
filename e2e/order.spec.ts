@@ -20,7 +20,8 @@ test.beforeEach(async ({ page }) => {
 
 test('loads local assets, navigates and restores keyboard focus', async ({ page }) => {
   await expect(page.locator('h1')).toContainText('Japón')
-  await expect(page.getByRole('heading', { name: '¿Cómo pedir?' })).toBeAttached()
+  await expect(page.locator('#how-to-order h2, #menu h2')).toHaveText(['¿Cómo pedir?', 'El menú.'])
+  await expect(page.locator('#location')).toContainText('De G$ 5.000 a G$ 15.000')
   await expect(page.locator('#catalog')).toBeVisible()
   await expect(page.locator('#catalog details[open]')).toHaveCount(0)
   await expect(page.locator('#catalog summary')).toHaveCount(5)
@@ -54,10 +55,10 @@ test('loads local assets, navigates and restores keyboard focus', async ({ page 
   await expect(page.getByText('Sushi de salmón', { exact: true })).toBeVisible()
 })
 test('uses Asuncion hours on a device in Japan', async ({ page }) => {
-  await page.clock.setFixedTime(new Date('2026-12-15T22:00:00Z'))
+  await page.clock.setFixedTime(new Date('2026-12-16T22:00:00Z'))
   await page.reload()
   await expect(page.getByText(/Dentro del horario/)).toBeVisible()
-  await page.clock.setFixedTime(new Date('2026-12-16T01:00:00Z'))
+  await page.clock.setFixedTime(new Date('2026-12-17T01:00:00Z'))
   await page.reload()
   await expect(page.getByText(/Fuera del horario/)).toBeVisible()
 })

@@ -76,7 +76,7 @@ Treat the imported business details as provisional. Obtain restaurant approval f
 - [ ] Pickup at the Hotel Orient Palace reception, exact map pin and directions link. The current map is illustrative.
 - [ ] Introductory copy, FAQ, allergy guidance, payment terms and confirmation instructions
 - [ ] Product descriptions, portions, availability and prices
-- [ ] Tuesday through Saturday, 19:00 to 22:00 in America/Asuncion, including holiday exceptions
+- [ ] Wednesday through Saturday, 19:00 to 22:00 in America/Asuncion, including holiday exceptions
 - [ ] WhatsApp 595972515496 and Instagram @orientfoodcty
-- [ ] Delivery area and indicative G$ 5.000 to G$ 10.000 fee, confirmed separately by the restaurant
+- [ ] Delivery area and indicative G$ 5.000 to G$ 15.000 fee, confirmed separately by the restaurant
 - [ ] Clean installation, production build, browser tests and visual review on actual devices
