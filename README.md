@@ -40,10 +40,20 @@ npm run preview
 - `npm run format` applies Prettier.
 - Vitest runs the domain and React Testing Library tests next to their implementations.
 - Playwright builds the app, starts its own preview on port 4173 and exercises desktop Chromium and mobile WebKit with the device in Tokyo. Keep that port free. WhatsApp requests are intercepted locally. The tests never send messages.
-- The normal production build writes static files to `dist/`. Serve only that directory with Cloudflare Workers Static Assets when publication is approved. No service configuration or deployment is included.
+- The production build writes static files to `dist/`. Vite's relative base (`./`) keeps assets under the repository path on GitHub Pages.
 - For a clean check, copy only `src/`, `e2e/`, `index.html`, `package.json`, `package-lock.json`, `tsconfig.json`, the three tool configuration files and the Prettier settings into an empty directory. Repeat setup and verification there. Check the output for unexpected documents, original artwork or fonts. No import step or reference files are required.
 
 For a manual check, verify that the menu is always visible and all five categories start collapsed. Expand Combos using the chevron. Add two Combo Mixto orders and one Gyoza. Expect three items and G$ 230.000 after reloading. Check search with `salmon`, category changes, keyboard focus, Escape, the location reminder when switching from pickup to delivery, both payment methods and out-of-hours messaging. Review the layout on a small phone and a desktop. Check the logo, focus rings, Spanish punctuation and price formatting. Use the intercepted tests to inspect the order link without contacting the restaurant.
+
+## GitHub Pages staging
+
+Use [the staging site](https://tatsunorijp.github.io/OrientFoodSPA/) for technical demonstrations and testing only. Do not send real customer orders or use it for commercial production. Production hosting will be configured separately.
+
+`main` is the stable branch. Each push to `develop` runs **Deploy Orient Food SPA** on GitHub Actions. It installs dependencies with `npm ci`, runs lint and unit tests, then type-checks and builds the app. Only `dist/` is deployed, and only if all checks pass.
+
+- **Setup** — In [Settings → Pages](https://github.com/tatsunorijp/OrientFoodSPA/settings/pages), set **Source** to **GitHub Actions**. In [Settings → Environments](https://github.com/tatsunorijp/OrientFoodSPA/settings/environments), open or create `github-pages`. Under **Deployment branches and tags**, choose **Selected branches and tags** and add a branch rule for `develop`.
+- **Manual deployment** — In [Actions](https://github.com/tatsunorijp/OrientFoodSPA/actions), open the latest `develop` run and choose **Re-run all jobs** to redeploy that commit. GitHub only shows **Run workflow** when the workflow file also exists on the default branch. If available, select `develop` there. Other branches are skipped.
+- **Troubleshooting** — Open the failed job in Actions and inspect the first failing step. Reproduce build failures with the commands above and push fixes to `develop`. For deployment failures, check the Pages source and environment rule, then re-run all jobs to rebuild the artifact.
 
 ## Editing the menu and restaurant
 
