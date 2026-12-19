@@ -6,55 +6,43 @@ import { Status } from '../features/hours/Status'
 import { Icon } from '../shared/Icon'
 import { Brand } from '../shared/Brand'
 import hero from '../assets/images/sushi.jpg'
-import kitchen from '../assets/images/kitchen.jpg'
 import styles from './Sections.module.css'
 
 export function Intro() {
   return (
-    <>
-      <section id="home" className={styles.hero}>
-        <img src={hero} alt={copy.heroImage} fetchPriority="high" />
-        <div className="wrap">
-          <div className="eyebrow">{copy.heroLabel}</div>
-          <h1>
-            {copy.heroTitle[0]} <br />
-            <em>{copy.heroTitle[1]}</em> {copy.heroTitle[2]}
-          </h1>
-          <p>{copy.heroBody}</p>
-          <a href="#menu" className="button">
-            <Icon name="bag" size={20} />
-            {copy.heroAction}
-          </a>
-        </div>
-      </section>
-      <section id="about" className={'section wrap ' + styles.about}>
-        <div className={styles.photo}>
-          <img loading="lazy" src={kitchen} alt={copy.kitchenImage} />
-          <span aria-hidden="true">{copy.stamp} ✿</span>
-        </div>
-        <div>
-          <div className="eyebrow">{copy.aboutLabel}</div>
-          <h2>{copy.aboutTitle}</h2>
-          <p>{copy.aboutBody}</p>
-          <a href="#menu" className="button outline">
-            {copy.aboutAction}
-          </a>
-        </div>
-      </section>
-      <section id="how-to-order" className={'wrap ' + styles.steps}>
-        <div className="eyebrow">{copy.stepsLabel}</div>
-        <h2>{copy.stepsTitle}</h2>
-        <ol>
-          {copy.steps.map(([title, body], index) => (
-            <li key={title}>
-              <span aria-hidden="true">0{index + 1}.</span>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-    </>
+    <section id="home" className={styles.hero}>
+      <img src={hero} alt={copy.heroImage} fetchPriority="high" />
+      <div className="wrap">
+        <div className="eyebrow">{copy.heroLabel}</div>
+        <h1>
+          {copy.heroTitle[0]} <br />
+          <em>{copy.heroTitle[1]}</em> {copy.heroTitle[2]}
+        </h1>
+        <p>{copy.heroBody}</p>
+        <a href="#menu" className="button">
+          <Icon name="bag" size={20} />
+          {copy.heroAction}
+        </a>
+      </div>
+    </section>
+  )
+}
+
+export function HowToOrder() {
+  return (
+    <section id="how-to-order" className={'wrap ' + styles.steps}>
+      <div className="eyebrow">{copy.stepsLabel}</div>
+      <h2>{copy.stepsTitle}</h2>
+      <ol>
+        {copy.steps.map(([title, body], index) => (
+          <li key={title}>
+            <span aria-hidden="true">0{index + 1}.</span>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
   )
 }
 

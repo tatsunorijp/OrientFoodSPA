@@ -29,3 +29,21 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+.quantity[data-catalog] {
+  gap: 0;
+  background: var(--color-primary-soft);
+  border-radius: 2rem;
+}
+.quantity[data-catalog] button:first-child:not(:hover) {
+  background: transparent;
+  color: var(--color-primary-hover);
+  border-color: transparent;
+}
+.quantity[data-catalog] output {
+  margin-inline: 0.1rem;
+}
+@media (max-width: 40.625rem) {
+  .quantity[data-catalog] button {
+    width: 2.5rem;
+  }
+}

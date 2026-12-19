@@ -14,12 +14,6 @@ const paths = {
     </>
   ),
   chevron: <path d="m6 9 6 6 6-6" />,
-  search: (
-    <>
-      <circle cx="10" cy="10" r="7" />
-      <path d="m15 15 6 6" />
-    </>
-  ),
 }
 export function Icon({ name, size = 22 }: { name: keyof typeof paths; size?: number }) {
   return (

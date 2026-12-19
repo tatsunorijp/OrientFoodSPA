@@ -1,13 +1,18 @@
 import { test, expect, type Page } from '@playwright/test'
 
+async function addProduct(page: Page, name: string) {
+  const card = page
+    .locator('#catalog article')
+    .filter({ has: page.getByRole('heading', { name, exact: true }) })
+  await card.evaluate((el) => el.scrollIntoView({ block: 'center', inline: 'start' }))
+  await card.getByRole('button', { name: 'Agregar ' + name }).click()
+}
+
 async function startOrder(page: Page) {
   await page.getByRole('link', { name: 'Ver menú y hacer pedido' }).click()
-  await page.locator('#catalog summary').filter({ hasText: 'Combos' }).click()
-  const add = page.getByRole('button', { name: 'Agregar Combo Mixto' })
-  await add.click()
-  await add.click()
-  await page.getByRole('button', { name: 'Entradas', exact: true }).click()
-  await page.getByRole('button', { name: 'Agregar Gyoza' }).click()
+  await addProduct(page, 'Combo mixto')
+  await addProduct(page, 'Combo mixto')
+  await addProduct(page, 'Gyoza')
   await expect(page.getByRole('button', { name: 'Ver mi pedido (3)' })).toBeVisible()
 }
 
@@ -20,11 +25,29 @@ test.beforeEach(async ({ page }) => {
 
 test('loads local assets, navigates and restores keyboard focus', async ({ page }) => {
   await expect(page.locator('h1')).toContainText('Japón')
-  await expect(page.locator('#how-to-order h2, #menu h2')).toHaveText(['¿Cómo pedir?', 'El menú.'])
+  const ids = ['home', 'menu', 'how-to-order', 'location', 'faq', 'contact']
+  expect(
+    await page.locator('main > section').evaluateAll((nodes) => nodes.map((node) => node.id)),
+  ).toEqual(ids)
+  expect(
+    await page
+      .locator('header nav a')
+      .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href'))),
+  ).toEqual(ids.map((id) => '#' + id))
+  await expect(page.locator('#menu h2, #how-to-order h2')).toHaveText(['El menú.', '¿Cómo pedir?'])
+  await expect(page.locator('#menu small')).toHaveText('Combos, sushi, platos calientes y más')
   await expect(page.locator('#location')).toContainText('De G$ 5.000 a G$ 15.000')
   await expect(page.locator('#catalog')).toBeVisible()
-  await expect(page.locator('#catalog details[open]')).toHaveCount(0)
-  await expect(page.locator('#catalog summary')).toHaveCount(5)
+  await expect(page.locator('#catalog button[aria-expanded=true]')).toHaveText([
+    'Combos',
+    'Sushis',
+    'Calientes',
+    'Salsas',
+  ])
+  await expect(page.getByRole('searchbox')).toHaveCount(0)
+  await expect(page.locator('#about, [href="#about"]')).toHaveCount(0)
+  await expect(page.getByText(/Seleccioná las cantidades de cada plato/)).toHaveCount(0)
+  await expect(page.locator('#catalog article img')).toHaveCount(21)
   await expect(page.locator('header a[href="#menu"]')).toHaveCount(1)
   await expect(page.locator('header img')).toHaveJSProperty('naturalWidth', 650)
   await page.locator('footer').scrollIntoViewIfNeeded()
@@ -42,17 +65,9 @@ test('loads local assets, navigates and restores keyboard focus', async ({ page 
   await expect(page.getByRole('button', { name: 'Pedir por WhatsApp' })).toHaveCount(0)
   await page.keyboard.press('Escape')
   await expect(cart).toBeFocused()
-  await page.getByRole('link', { name: 'Descubrí nuestros sabores' }).click()
-  const firstCategory = page.locator('#catalog summary').first()
-  await expect(firstCategory).toHaveText('Combos')
-  const arrow = firstCategory.locator('svg')
-  await expect(arrow).toHaveCSS('transform', 'none')
-  await firstCategory.click()
-  await expect(arrow).not.toHaveCSS('transform', 'none')
-  await firstCategory.click()
-  await expect(arrow).toHaveCSS('transform', 'none')
-  await page.getByRole('searchbox').fill('salmon')
-  await expect(page.getByText('Sushi de salmón', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Ver menú y hacer pedido' }).click()
+  await expect(page).toHaveURL(/#menu$/)
+  await expect(page.locator('#menu h2')).toBeInViewport()
 })
 test('uses Asuncion hours on a device in Japan', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-16T22:00:00Z'))
@@ -69,13 +84,14 @@ for (const method of ['pickup', 'delivery'] as const) {
     const cart = page.getByRole('button', { name: 'Ver mi pedido (3)' })
     await cart.click()
     const dialog = page.getByRole('dialog')
-    await expect(dialog.getByText('G$ 230.000')).toBeVisible()
+    await expect(dialog.getByText('G$ 250.000')).toBeVisible()
     const submit = dialog.getByRole('button', { name: 'Pedir por WhatsApp' })
     await submit.click()
     await expect(dialog.getByLabel(/Nombre/)).toBeFocused()
     await dialog.getByLabel(/Nombre/).fill('Ana & José')
     const payment = dialog.getByRole('combobox')
-    const change = dialog.getByLabel(/Cuánto vuelto/)
+    const change = dialog.getByLabel('¿Con cuánto vas a pagar? (opcional)', { exact: true })
+    await expect(change).toHaveAttribute('placeholder', 'Ej.: G$ 150.000')
     await expect(dialog.locator('input[name="method"]:checked')).toHaveCount(0)
     await expect(payment).toHaveValue('')
     await expect(change).toBeDisabled()
@@ -110,17 +126,17 @@ for (const method of ['pickup', 'delivery'] as const) {
     expect(url.pathname).toBe('/595972515496')
     const message = url.searchParams.get('text')!
     expect(message).toMatch(/^🌸¡Hola, Orient Food!🌸/)
-    expect(message).toContain(`💰 *${amountLabel}:* G$ 230.000`)
+    expect(message).toContain(`💰 *${amountLabel}:* G$ 250.000`)
     expect(message).toContain('👤 *Cliente:* Ana & José')
     expect(message).not.toContain('Dirección')
     if (method === 'pickup') {
       expect(message).toContain('🛵 *Modalidad:* Retiro')
       expect(message).toContain('💳 *Pago:* Efectivo')
-      expect(message).toContain('💵 *Vuelto:* G$ 5.500')
+      expect(message).toContain('💵 *Paga con:* G$ 5.500')
     } else {
       expect(message).toContain('🛵 *Modalidad:* Delivery')
       expect(message).toContain('💳 *Pago:* Transferencia')
-      expect(message).not.toContain('Vuelto')
+      expect(message).not.toContain('Paga con')
     }
     expect(message).toContain('📝 *Observaciones:*\nSin salsa')
     await page.waitForURL('https://wa.me/**')
@@ -144,8 +160,108 @@ test('opens navigation, follows section links and returns to the menu', async ({
   if (await toggle.isVisible()) await toggle.click()
   await navigation.getByRole('link', { name: 'Menú' }).click()
   await expect(page.locator('#catalog')).toBeVisible()
-  const origin = page.locator('#catalog').getByRole('button', { name: 'Ver mi pedido' })
-  await origin.click()
+  await expect(page.getByRole('heading', { name: 'El menú.' })).toBeInViewport()
+})
+
+for (const width of [360, 390, 1280]) {
+  test('scrolls a card at a time and keeps rows independent at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    const catalog = page.locator('#catalog')
+    const combos = catalog.getByRole('button', { name: 'Combos', exact: true })
+    const toggle = catalog.getByRole('button', { name: 'Sushis', exact: true })
+    const sushi = catalog.getByRole('group', { name: 'Sushis' })
+    const next = catalog.getByRole('button', { name: 'Siguiente en Sushis' })
+    const previous = catalog.getByRole('button', { name: 'Anterior en Sushis' })
+    const position = () => sushi.evaluate((el) => el.scrollLeft)
+    await expect(catalog.getByRole('button', { name: 'Siguiente en Salsas' })).toHaveCount(
+      width === 1280 ? 0 : 1,
+    )
+    await expect(catalog.getByRole('button', { name: 'Siguiente en Combos' })).toBeVisible()
+    await expect(previous).toBeDisabled()
+    const step = await sushi.evaluate(
+      (row) =>
+        row.children[1].getBoundingClientRect().left - row.children[0].getBoundingClientRect().left,
+    )
+    await next.click()
+    await expect.poll(async () => Math.abs((await position()) - step)).toBeLessThanOrEqual(1)
+    await expect(previous).toBeEnabled()
+    await sushi.press('ArrowLeft')
+    await expect(previous).toBeDisabled()
+    await sushi.press('ArrowRight')
+    await expect.poll(async () => Math.abs((await position()) - step)).toBeLessThanOrEqual(1)
+    const saved = await position()
+    await combos.press('Enter')
+    await expect(combos).toHaveAttribute('aria-expanded', 'false')
+    await expect(combos.locator('svg')).toHaveCSS('transform', 'none')
+    await page.keyboard.press('Tab')
+    await expect(toggle).toBeFocused()
+    await toggle.press('Space')
+    await expect(sushi).toHaveCount(0)
+    await expect(next).toHaveCount(0)
+    await toggle.press('Enter')
+    await expect(toggle.locator('svg')).not.toHaveCSS('transform', 'none')
+    await expect.poll(position).toBe(saved)
+    await addProduct(page, 'Harumaki · 2 unidades')
+    await expect.poll(position).toBe(saved)
+    await sushi.evaluate((row) => (row.scrollLeft = row.scrollWidth))
+    await expect(next).toBeDisabled()
+    await expect(previous).toBeEnabled()
+    await expect(page.locator('#menu button[aria-haspopup]')).toContainText('G$ 15.000')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    await combos.click()
+    await page.setViewportSize({ width: width === 1280 ? 390 : 1280, height: 844 })
+    await expect(catalog.getByRole('button', { name: 'Siguiente en Salsas' })).toHaveCount(
+      width === 1280 ? 1 : 0,
+    )
+  })
+}
+
+test('keeps photos static and uses one dialog through restoration and removal', async ({
+  page,
+}) => {
+  const catalog = page.locator('#catalog')
+  const order = page.locator('#menu button[aria-haspopup]')
+  const header = page.locator('header button[aria-haspopup]')
+  const dialog = page.locator('dialog')
+  const footerPadding = () =>
+    page.locator('footer').evaluate((el) => parseFloat(getComputedStyle(el).paddingBottom))
+  const emptyPadding = await footerPadding()
+  await expect(order).toHaveCount(0)
+  const first = catalog.getByRole('article').first()
+  await first.locator('img').click()
+  await first.getByRole('heading').click()
+  await expect(dialog).not.toBeVisible()
+  await expect(order).toHaveCount(0)
+  for (const size of [2, 4, 6]) {
+    await addProduct(page, 'Harumaki · ' + size + ' unidades')
+    await expect(order).toBeInViewport()
+    await expect(page.getByText(/agregado/i)).toHaveCount(0)
+  }
+  await expect(order).toHaveAccessibleName('3 Ver mi pedido G$ 83.000')
+  await page.reload()
+  await expect(order).toHaveAccessibleName('3 Ver mi pedido G$ 83.000')
+  await expect(order).toHaveCSS('position', 'fixed')
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await expect(order).toBeInViewport()
+  expect(await footerPadding()).toBeGreaterThan(emptyPadding)
+  await order.click()
+  await expect(dialog).toHaveCount(1)
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('button', { name: /Quitar Harumaki/ })).toHaveCount(3)
+  await dialog.getByRole('button', { name: 'Quitar Harumaki · 4 unidades' }).click()
   await page.keyboard.press('Escape')
-  await expect(origin).toBeFocused()
+  await expect(order).toBeFocused()
+  await expect(order).toHaveAccessibleName('2 Ver mi pedido G$ 55.000')
+  await header.click()
+  await expect(dialog.getByText('G$ 55.000')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(header).toBeFocused()
+  await order.click()
+  for (const size of [2, 6])
+    await dialog.getByRole('button', { name: 'Quitar Harumaki · ' + size + ' unidades' }).click()
+  await expect(dialog.getByText('Todavía no agregaste productos.')).toBeVisible()
+  await expect(order).toHaveCount(0)
+  expect(await footerPadding()).toBe(emptyPadding)
+  await page.keyboard.press('Escape')
+  await expect(header).toBeFocused()
 })
