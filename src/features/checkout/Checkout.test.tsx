@@ -51,17 +51,19 @@ test('shows the same amount as a total only for pickup', async () => {
   await user.click(pickup)
   expect(screen.getByText('Total')).toBeVisible()
   expect(screen.queryByText('Subtotal')).not.toBeInTheDocument()
-  expect(screen.getByText('G$ 100.000')).toBeVisible()
+  expect(screen.getByText('G$ 110.000')).toBeVisible()
   await user.click(delivery)
   expect(screen.getByText('Subtotal')).toBeVisible()
   expect(screen.queryByText('Total')).not.toBeInTheDocument()
-  expect(screen.getByText('G$ 100.000')).toBeVisible()
+  expect(screen.getByText('G$ 110.000')).toBeVisible()
 })
 
-test('enables optional change for cash and clears it on transfer', async () => {
+test('enables the optional amount tendered for cash and clears it on transfer', async () => {
   const { user, pickup, payment, change } = renderCheckout()
   await user.click(pickup)
   await user.selectOptions(payment, 'cash')
+  expect(change()).toHaveAccessibleName('¿Con cuánto vas a pagar? (opcional)')
+  expect(change()).toHaveAttribute('placeholder', 'Ej.: G$ 150.000')
   expect(change()).toBeEnabled()
   expect(change()).not.toBeRequired()
   await user.type(change(), '10.000')
