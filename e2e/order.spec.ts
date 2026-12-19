@@ -69,6 +69,15 @@ test('loads local assets, navigates and restores keyboard focus', async ({ page 
   await expect(page).toHaveURL(/#menu$/)
   await expect(page.locator('#menu h2')).toBeInViewport()
 })
+test('links the opening hours banner to the location section', async ({ page }) => {
+  const banner = page.getByRole('link', { name: 'Curuguaty · Miércoles a Sábado de 19:00 a 22:00' })
+  await expect(banner).toBeInViewport()
+  await expect(banner).toContainText('↓')
+  await banner.click()
+  await expect(page).toHaveURL(/#location$/)
+  await expect(page.getByRole('heading', { name: /Encontranos en/ })).toBeInViewport()
+})
+
 test('uses Asuncion hours on a device in Japan', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-16T22:00:00Z'))
   await page.reload()
@@ -78,7 +87,7 @@ test('uses Asuncion hours on a device in Japan', async ({ page }) => {
   await expect(page.getByText(/Fuera del horario/)).toBeVisible()
 })
 for (const method of ['pickup', 'delivery'] as const) {
-  test('persists three items and prepares ' + method + ' without sending', async ({ page }) => {
+  test('keeps items until a valid ' + method + ' order opens WhatsApp', async ({ page }) => {
     await startOrder(page)
     await page.reload()
     const cart = page.getByRole('button', { name: 'Ver mi pedido (3)' })
@@ -126,6 +135,8 @@ for (const method of ['pickup', 'delivery'] as const) {
     expect(url.pathname).toBe('/595972515496')
     const message = url.searchParams.get('text')!
     expect(message).toMatch(/^🌸¡Hola, Orient Food!🌸/)
+    expect(message).toContain('2 × Combo mixto')
+    expect(message).toContain('1 × Gyoza')
     expect(message).toContain(`💰 *${amountLabel}:* G$ 250.000`)
     expect(message).toContain('👤 *Cliente:* Ana & José')
     expect(message).not.toContain('Dirección')
@@ -141,7 +152,13 @@ for (const method of ['pickup', 'delivery'] as const) {
     expect(message).toContain('📝 *Observaciones:*\nSin salsa')
     await page.waitForURL('https://wa.me/**')
     await page.goBack()
-    await expect(cart).toBeVisible()
+    const emptyCart = page.getByRole('button', { name: 'Ver mi pedido (0)' })
+    await expect(emptyCart).toBeVisible()
+    await expect(dialog).not.toBeVisible()
+    await expect(page.locator('#menu button[aria-haspopup]')).toHaveCount(0)
+    await page.reload()
+    await emptyCart.click()
+    await expect(dialog.getByText('Todavía no agregaste productos.')).toBeVisible()
   })
 }
 

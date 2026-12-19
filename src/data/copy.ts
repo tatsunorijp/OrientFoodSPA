@@ -11,7 +11,8 @@ export const copy = {
   faq: 'FAQ',
   contact: 'Contacto',
   cart: 'Ver mi pedido',
-  banner: `Comida japonesa en ${restaurant.city} · Retiro y delivery`,
+  banner: (first: string, last: string) =>
+    `${restaurant.city} · ${first} a ${last} de ${restaurant.hours.start} a ${restaurant.hours.end}`,
   heroImage: 'Surtido de nigiri y uramaki de salmón',
   heroLabel: 'Desde nuestra cocina, con cariño',
   heroTitle: ['Un pedacito de', 'Japón', 'en tu mesa.'],

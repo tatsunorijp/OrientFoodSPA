@@ -24,6 +24,7 @@ const first = copy.days[firstDay - 1]
 const last = copy.days[lastDay - 1]
 const closedDays = [...copy.days.slice(lastDay), ...copy.days.slice(0, firstDay - 1)]
 export const schedule = {
+  banner: copy.banner(first, last),
   full:
     first +
     ' ' +

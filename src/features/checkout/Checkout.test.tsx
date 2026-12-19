@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { copy } from '../../data/copy'
 import { CartProvider } from '../cart/CartContext'
-import { storageKey } from '../cart/cart'
+import { readCart, storageKey } from '../cart/cart'
 import { Checkout } from './Checkout'
 
 function renderCheckout() {
@@ -43,6 +43,33 @@ test('starts with no fulfillment or payment choice and requires both', async () 
   expect(screen.getByText(copy.deliveryLocation)).toBeVisible()
   await user.click(pickup)
   expect(screen.queryByText(copy.deliveryLocation)).not.toBeInTheDocument()
+})
+
+test('clears the saved cart before leaving for WhatsApp only after validation', async () => {
+  const { user, pickup, payment } = renderCheckout()
+  const submit = screen.getByRole('button', { name: copy.submit })
+  const name = screen.getByPlaceholderText(copy.nameHint)
+  await user.click(pickup)
+  await user.selectOptions(payment, 'transfer')
+  await user.type(name, '   ')
+  await user.click(submit)
+  expect(name).toBeInvalid()
+  expect(readCart()).toEqual({ mixed: 1 })
+
+  await user.type(name, 'Ana')
+  const assign = vi.fn((url: string) => ({ url: new URL(url), cart: readCart() }))
+  const mockWindow = Object.create(window, { location: { value: { assign } } })
+  const browser = vi.spyOn(globalThis, 'window', 'get').mockReturnValue(mockWindow)
+  try {
+    await user.click(submit)
+    expect(assign).toHaveBeenCalledOnce()
+    const { cart, url } = assign.mock.results[0].value
+    expect(cart).toEqual({})
+    expect(url.searchParams.get('text')).toContain('1 × Combo mixto')
+    expect(submit).toBeDisabled()
+  } finally {
+    browser.mockRestore()
+  }
 })
 
 test('shows the same amount as a total only for pickup', async () => {

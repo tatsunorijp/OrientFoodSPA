@@ -56,7 +56,10 @@ export function Checkout() {
       return
     }
     const url = orderUrl(cart, details)
-    if (url) window.location.assign(url)
+    if (!url) return
+    cart.clear()
+    form.closest('dialog')?.close()
+    window.location.assign(url)
   }
   return (
     <form className={styles.form} onSubmit={submit}>

@@ -1,11 +1,18 @@
 .banner {
+  display: block;
   background: var(--color-accent);
   text-align: center;
   padding: 0.48rem 0.65rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-size: 0.75rem;
+  letter-spacing: 0.035em;
+  font-size: 0.875rem;
+}
+.banner:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.banner:focus-visible {
+  outline-offset: -3px;
 }
 .header {
   position: sticky;
@@ -89,8 +96,8 @@
 }
 @media (max-width: 32rem) {
   .banner {
-    font-size: 0.6875rem;
-    letter-spacing: 0.035em;
+    font-size: 0.75rem;
+    letter-spacing: normal;
     text-wrap: balance;
   }
 }

@@ -7,7 +7,7 @@ The app uses React, strict TypeScript, Vite and CSS Modules. All customer-facing
 ## Features
 
 - Browse 21 menu options in independently collapsible horizontal rows. Swipe, use the arrow buttons or focus a row and press the left and right arrow keys.
-- Keep cart quantities across visits and review prices in Paraguayan guaranis.
+- Keep cart quantities across visits until a valid order opens WhatsApp. Review prices in Paraguayan guaranis.
 - Choose pickup or delivery, select cash or bank transfer and optionally specify the amount tendered in cash.
 - Check opening hours in the restaurant’s time zone and prepare an editable WhatsApp order.
 
