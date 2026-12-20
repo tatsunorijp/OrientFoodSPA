@@ -4,6 +4,17 @@
   --color-surface: #ffffff;
   --color-primary-hover: #005c5f;
   --color-primary-soft: #e5f2f2;
+  --color-mint: #e8f4f1;
+  --color-mint-hover: #cfe9e5;
+  --color-error: #982943;
+  --color-control: #fffefa;
+  --color-control-border: #94a6a1;
+  --color-option-border: #c9d1cb;
+  --color-panel-line: #dfe3de;
+  --color-placeholder: #627572;
+  --color-disabled: #f1f3f1;
+  --color-disabled-border: #dce2de;
+  --color-disabled-text: #586a66;
   --color-accent-soft: #ffeef2;
   --color-accent-strong: #8f304c;
   --color-background: #fbf8f2;
@@ -19,6 +30,8 @@
   --section-space: clamp(3rem, 6vw, 4.75rem);
   --header-height: 5.25rem;
   --radius: 0.4rem;
+  --radius-pill: 999px;
+  --target-size: max(44px, 2.75rem);
 }
 @media (max-width: 54rem) {
   :root {

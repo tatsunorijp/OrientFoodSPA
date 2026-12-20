@@ -1,4 +1,4 @@
-import { useState, type FormEventHandler } from 'react'
+import { useId, useState, type FormEventHandler } from 'react'
 import { money, restaurant } from '../../config/restaurant'
 import { copy } from '../../data/copy'
 import { useCart } from '../cart/CartContext'
@@ -34,6 +34,19 @@ export function Checkout() {
   const cart = useCart()
   const [method, setMethod] = useState<Details['method']>('')
   const [payment, setPayment] = useState<Details['payment']>('')
+  const [invalid, setInvalid] = useState<string>()
+  const errorId = useId()
+  function errorProps(field: keyof Details) {
+    if (field === invalid) return { 'aria-invalid': true, 'aria-describedby': errorId }
+  }
+  function fieldError(field: keyof Details, message: string) {
+    return field === invalid ? (
+      <small id={errorId} className={styles.error} role="alert">
+        {message}
+      </small>
+    ) : null
+  }
+
   const delivery = method === 'delivery'
   const submit: FormEventHandler<HTMLFormElement> = (event) => {
     event.preventDefault()
@@ -62,7 +75,25 @@ export function Checkout() {
     window.location.assign(url)
   }
   return (
-    <form className={styles.form} onSubmit={submit}>
+    <form
+      className={styles.form}
+      onSubmit={submit}
+      onInvalid={(event) => {
+        event.preventDefault()
+        const controls = event.currentTarget.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
+          'input, select',
+        )
+        const first = Array.from(controls).find((control) => !control.validity.valid)
+        if (first && first === event.target) {
+          setInvalid(first.name)
+          first.focus()
+          first.scrollIntoView?.({ block: 'center' })
+        }
+      }}
+      onChange={(event) => {
+        if (event.target.name === invalid) setInvalid(undefined)
+      }}
+    >
       <div className={styles.total} aria-live="polite" aria-atomic="true">
         <span>{amountLabel(method)}</span>
         <span>{money(cart.subtotal)}</span>
@@ -70,13 +101,13 @@ export function Checkout() {
       {method && (
         <p>{delivery ? copy.deliveryTitle + ' · ' + copy.deliveryNote : copy.pickupNote}</p>
       )}
-      <Status warningOnly />
       <h3>{copy.checkout}</h3>
       <label>
         {copy.name} *
         <input
           className="field"
           name="name"
+          {...errorProps('name')}
           autoComplete="name"
           maxLength={80}
           required
@@ -84,6 +115,7 @@ export function Checkout() {
           onInput={(event) => event.currentTarget.setCustomValidity('')}
         />
       </label>
+      {fieldError('name', copy.requiredName)}
       <fieldset>
         <legend>{copy.method} *</legend>
         <div className={styles.methods}>
@@ -92,6 +124,7 @@ export function Checkout() {
               <input
                 type="radio"
                 name="method"
+                {...errorProps('method')}
                 required
                 value={value}
                 checked={method === value}
@@ -101,6 +134,7 @@ export function Checkout() {
             </label>
           ))}
         </div>
+        {fieldError('method', copy.requiredMethod)}
       </fieldset>
       {delivery && <p role="status">{copy.deliveryLocation}</p>}
       <label>
@@ -109,10 +143,12 @@ export function Checkout() {
           <select
             className="field"
             name="payment"
+            {...errorProps('payment')}
             required
             value={payment}
             onChange={(event) => {
               const value = event.currentTarget.value
+              if (invalid === 'changeAmount') setInvalid(undefined)
               setPayment(value === 'cash' || value === 'transfer' ? value : '')
             }}
           >
@@ -125,12 +161,14 @@ export function Checkout() {
           <Icon name="chevron" size={19} />
         </span>
       </label>
+      {fieldError('payment', copy.requiredPayment)}
       <label>
-        {copy.change} {copy.optional}
+        {copy.change} <small>{copy.optional}</small>
         <input
           key={payment}
           className="field"
           name="changeAmount"
+          {...errorProps('changeAmount')}
           type="text"
           inputMode="numeric"
           autoComplete="off"
@@ -144,8 +182,9 @@ export function Checkout() {
           }
         />
       </label>
+      {fieldError('changeAmount', copy.invalidChange)}
       <label>
-        {copy.notes} {copy.optional}
+        {copy.notes} <small>{copy.optional}</small>
         <textarea
           className="field"
           name="notes"
@@ -154,7 +193,8 @@ export function Checkout() {
           placeholder={copy.notesHint}
         />
       </label>
-      <button className="button" disabled={!cart.count} type="submit">
+      <Status warningOnly />
+      <button className={`button ${styles.submit}`} disabled={!cart.count} type="submit">
         {copy.submit}
       </button>
       <p>{copy.confirmation}</p>

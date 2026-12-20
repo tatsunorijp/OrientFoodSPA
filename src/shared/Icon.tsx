@@ -1,4 +1,6 @@
 const paths = {
+  plus: <path d="M4 12h16M12 4v16" />,
+  minus: <path d="M4 12h16" />,
   bag: (
     <>
       <path d="M4 7h16l1 14H3L4 7Z" />

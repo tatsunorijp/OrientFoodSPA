@@ -83,5 +83,7 @@ export const copy = {
   confirmation:
     'Abrir WhatsApp no confirma tu pedido. Enviá el mensaje y esperá que el restaurante confirme la disponibilidad y el importe final.',
   requiredName: 'Ingresá tu nombre.',
+  requiredMethod: 'Elegí Retiro o Delivery.',
+  requiredPayment: 'Elegí un medio de pago.',
   pickupNote: `Retiro en la recepción del ${restaurant.pickup}.`,
 }
