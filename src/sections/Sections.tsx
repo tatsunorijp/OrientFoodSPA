@@ -6,6 +6,7 @@ import { Status } from '../features/hours/Status'
 import { Icon } from '../shared/Icon'
 import { Brand } from '../shared/Brand'
 import hero from '../assets/images/sushi.jpg'
+import { SocialButtons } from './SocialButtons'
 import styles from './Sections.module.css'
 
 export function Intro() {
@@ -112,19 +113,7 @@ export function Information() {
             <h2>{copy.contactTitle}</h2>
             <p>{copy.contactBody}</p>
           </div>
-          <div>
-            <a className="button" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-              WhatsApp
-            </a>
-            <a
-              className="button outline"
-              href={instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Instagram
-            </a>
-          </div>
+          <SocialButtons />
         </div>
       </section>
     </>

@@ -173,7 +173,6 @@
   transform: translateX(-50%);
   width: min(460px, 100% - 2rem);
   min-height: 62px;
-  border-radius: 1.1rem;
   padding-inline: 1rem;
   background: var(--color-text);
   box-shadow: 0 5px 20px #10353630;

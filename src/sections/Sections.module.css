@@ -189,8 +189,8 @@
   gap: 1.5rem;
   flex-wrap: wrap;
 }
-.contact a {
-  border-color: var(--color-text);
+.contact > div {
+  gap: 26px;
 }
 .contact h2 {
   font-size: clamp(2.25rem, 4vw, 3.3rem);
@@ -201,11 +201,6 @@
 }
 .contact p {
   margin-top: 0.65rem;
-}
-.contact > div > div + div {
-  display: flex;
-  gap: 0.6rem;
-  flex-wrap: wrap;
 }
 .footer {
   padding: 2.3rem 0 calc(2.3rem + env(safe-area-inset-bottom));

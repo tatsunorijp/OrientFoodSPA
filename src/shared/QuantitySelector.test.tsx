@@ -20,6 +20,7 @@ test('disables the increment button at 99 and updates storage', async () => {
   const add = screen.getByRole('button', { name: 'Agregar Combo mixto' })
   await user.click(add)
   expect(add).toBeDisabled()
+  expect(screen.getByRole('button', { name: 'Quitar Combo mixto' })).toHaveFocus()
   expect(localStorage.getItem(storageKey)).toBe('{"mixed":99}')
 })
 test('keeps working when reads and writes throw', async () => {
