@@ -3,15 +3,7 @@
   box-shadow: none;
 }
 .heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
   margin-bottom: 1.65rem;
-}
-.heading p {
-  max-width: 22rem;
 }
 .shell {
   background: white;
@@ -41,96 +33,226 @@
   color: var(--color-accent);
 }
 .inner {
-  padding: 1.4rem;
+  margin-top: 1.4rem;
 }
-.filters {
+.category + .category {
+  margin-top: 1rem;
+}
+.title,
+.toggle,
+.buy {
   display: flex;
-  gap: 0.55rem;
-  overflow-x: auto;
-  padding: 0.5rem;
-  margin: -0.5rem -0.5rem 0.6rem;
-  scrollbar-width: thin;
+  align-items: center;
+  gap: 0.6rem;
 }
-.filters button {
-  border-radius: 2rem;
-  white-space: nowrap;
-  border: 1px solid var(--color-border);
-  padding: 0.65rem 0.95rem;
-  font-size: 0.9rem;
-}
-.filters button[aria-pressed='true'],
-.filters button:hover {
-  background: var(--color-primary-soft);
-  border-color: var(--color-primary);
-}
-.filters button[aria-pressed='true'] {
-  box-shadow: inset 0 0 0 1px var(--color-primary);
+.toggle {
+  flex: 1;
+  min-width: 0;
+  padding-block: 1rem;
   font-weight: 700;
 }
-.search {
-  display: block;
-  position: relative;
-  margin-bottom: 0.75rem;
+.toggle span {
+  flex: 1;
+  height: 1px;
+  background: var(--color-line);
 }
-.search svg {
-  position: absolute;
-  left: 0.9rem;
-  top: 50%;
-  transform: translateY(-50%);
+.toggle svg {
+  color: var(--color-primary);
+  transition: transform 0.2s ease;
 }
-.search input {
-  padding-left: 2.7rem;
-  background: var(--color-background);
-}
-.inner summary svg {
-  color: var(--color-accent-strong);
-}
-.inner details[open] > summary svg {
+.toggle[aria-expanded='true'] svg {
   transform: rotate(180deg);
 }
-.row {
-  display: grid;
-  grid-template-columns: 5rem 1fr auto;
-  gap: 1rem;
-  align-items: center;
-  border-top: 1px solid var(--color-line);
-  padding: 1rem 0;
+.title :global(.iconButton) {
+  flex: none;
+  background: var(--color-surface);
+  border-color: var(--color-line);
 }
-.tile {
-  background: url('../../assets/images/dishes.jpg') no-repeat;
-  background-size: 400% 400%;
-  aspect-ratio: 1;
-  border-radius: var(--radius);
+.title :global(.iconButton):enabled:hover {
+  background: var(--color-primary-soft);
 }
-.row p,
+.title :global(.iconButton) svg {
+  transform: rotate(90deg);
+}
+.title :global(.iconButton):last-child svg {
+  transform: rotate(-90deg);
+}
+.fold[inert] {
+  height: 0;
+  overflow: clip;
+  visibility: hidden;
+}
+.rail {
+  --card-gap: 1.25rem;
+  --inset: 0.25rem;
+  display: flex;
+  gap: var(--card-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--inset);
+  margin-inline: calc(-1 * var(--inset));
+  padding: 0.5rem var(--inset) 0.9rem;
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rail {
+    scroll-behavior: smooth;
+  }
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 calc((100% - 2 * var(--card-gap)) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow:
+    0 3px 12px #1035360a,
+    0 1px 3px #10353606;
+}
+.photo {
+  position: relative;
+  flex: none;
+  aspect-ratio: 1.52;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-line);
+}
+[data-category='Combos'] .photo {
+  aspect-ratio: 1.31;
+}
+.photo img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.05rem 1.2rem;
+}
+.details p,
 .note {
   font-size: 0.9rem;
   line-height: 1.45;
-  margin: 0.3rem 0;
+  margin-top: 0.3rem;
 }
-.row strong {
+.portion {
+  color: var(--color-primary-hover);
+}
+.buy {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.buy strong {
   color: var(--color-accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+.buy > div {
+  margin-left: auto;
 }
 .note {
-  margin: 1.2rem 0;
+  margin-top: 1.2rem;
 }
-.inner > button {
-  width: 100%;
-}
-.toast:not(:empty) {
+.menu .order {
   position: fixed;
+  z-index: 4;
   bottom: calc(1rem + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
-  padding: 0.7rem 1.2rem;
-  border-radius: var(--radius);
+  width: min(460px, 100% - 2rem);
+  min-height: 62px;
+  padding-inline: 1rem;
   background: var(--color-text);
-  color: white;
-  pointer-events: none;
-  width: max-content;
-  max-width: 90vw;
-  text-align: center;
-  z-index: 3;
+  box-shadow: 0 5px 20px #10353630;
+}
+.menu .order:hover {
+  background: var(--color-primary-hover);
+}
+.order span {
+  border-radius: 1rem;
+  min-width: 1.5rem;
+  padding-inline: 0.3rem;
+  line-height: 1.5rem;
+  color: var(--color-text);
+  background: var(--color-accent);
+}
+.order strong {
+  margin-left: auto;
+}
+html:has(.order) {
+  scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+body:has(.order) footer {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 901px) {
+  [data-category='Salsas'] .card {
+    flex-basis: calc((100% - var(--card-gap)) / 2);
+    flex-direction: row;
+  }
+  [data-category='Salsas'] .photo {
+    width: 36%;
+    min-height: 10.375rem;
+    aspect-ratio: auto;
+  }
+}
+@media (max-width: 900px) {
+  .rail {
+    --card-gap: 0.95rem;
+    --inset: var(--gutter);
+  }
+  .rail:focus-visible {
+    outline-offset: -4px;
+  }
+  .card {
+    flex-basis: 45%;
+  }
+  .details {
+    padding: 1rem;
+  }
+}
+@media (max-width: 650px) {
+  .inner {
+    margin-top: 0.85rem;
+  }
+  .category + .category {
+    margin-top: 0.5rem;
+  }
+  .title,
+  .toggle {
+    gap: 0.45rem;
+  }
+  .rail {
+    --card-gap: 0.8125rem;
+  }
+  .card {
+    flex-basis: min(79%, 335px);
+    border-radius: 1.05rem;
+  }
+  [data-category='Combos'] .card {
+    flex-basis: min(87%, 365px);
+  }
+  .photo {
+    aspect-ratio: 1.46;
+  }
+  .details {
+    padding: 0.9rem;
+  }
+  .buy {
+    gap: 0.35rem;
+  }
 }
 @media (max-width: 38rem) {
   .banner {
@@ -138,21 +260,16 @@
     gap: 0.75rem;
     padding: 1rem;
   }
-  .inner {
-    padding: 1rem;
-  }
-  .row {
-    grid-template-columns: 4.5rem 1fr;
-    gap: 0.65rem 0.85rem;
-  }
-  .row > div:last-child {
-    grid-column: 2;
-    justify-self: end;
-  }
-  .row h3 {
+  .card h3 {
     font-size: 1rem;
   }
-  .tile {
-    align-self: start;
+}
+@media (max-width: 360px) {
+  .menu .order {
+    gap: 0.4rem;
+    padding-inline: 0.7rem;
+  }
+  .details {
+    padding: 0.75rem;
   }
 }

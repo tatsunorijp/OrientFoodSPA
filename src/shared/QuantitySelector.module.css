@@ -1,31 +1,40 @@
 .quantity {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.34rem;
   flex: none;
+  background: var(--color-mint);
+  border-radius: var(--radius-pill);
 }
 .quantity button {
-  border: 1px solid var(--color-border);
-  width: 2.65rem;
-  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  width: var(--target-size);
+  height: var(--target-size);
   border-radius: 50%;
-  background: var(--color-background);
-  font-size: 1.25rem;
-  line-height: 1;
+  color: var(--color-primary);
+  touch-action: manipulation;
 }
 .quantity button:last-child {
   background: var(--color-primary);
-  color: white;
-  border-color: var(--color-primary);
-}
-.quantity button:enabled:hover {
-  background: var(--color-primary-hover);
-  color: white;
+  color: var(--color-surface);
 }
 .quantity output {
-  min-width: 1.3rem;
-  text-align: center;
-  font-size: 0.93rem;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-width: max(24px, 1.5rem);
+  line-height: 1;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+.quantity button:disabled {
+  opacity: 0.45;
+}
+@media (hover: hover) and (pointer: fine) {
+  .quantity button:first-child:enabled:hover {
+    background: var(--color-mint-hover);
+  }
+  .quantity button:last-child:enabled:hover {
+    background: var(--color-primary-hover);
+  }
 }

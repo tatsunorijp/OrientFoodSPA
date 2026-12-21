@@ -108,7 +108,7 @@ p {
   min-height: 3.1rem;
   padding: 0.8rem 1.3rem;
   border: 1px solid transparent;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   background: var(--color-primary);
   color: white;
   font-size: 0.95rem;

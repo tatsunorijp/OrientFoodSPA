@@ -1,13 +1,20 @@
-import { useEffect, useRef, useState, type MouseEventHandler } from 'react'
+import { useEffect, useRef, useState, type MouseEventHandler, type RefObject } from 'react'
 import { Brand } from '../shared/Brand'
 import { Icon } from '../shared/Icon'
 import { useCart } from '../features/cart/CartContext'
+import { schedule } from '../features/hours/hours'
 import { copy } from '../data/copy'
 import styles from './Header.module.css'
 
-const destinations = ['home', 'about', 'menu', 'location', 'faq', 'contact'] as const
+const destinations = ['home', 'menu', 'how-to-order', 'location', 'faq', 'contact'] as const
 
-export function Header({ openCart }: { openCart: MouseEventHandler<HTMLButtonElement> }) {
+export function Header({
+  openCart,
+  cartRef,
+}: {
+  openCart: MouseEventHandler<HTMLButtonElement>
+  cartRef: RefObject<HTMLButtonElement | null>
+}) {
   const { count } = useCart()
   const [visible, setVisible] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -28,7 +35,10 @@ export function Header({ openCart }: { openCart: MouseEventHandler<HTMLButtonEle
 
   return (
     <>
-      <div className={styles.banner}>{copy.banner}</div>
+      <a className={styles.banner} href="#location">
+        {schedule.banner}
+        <span aria-hidden="true">　↓</span>
+      </a>
       <header
         className={styles.header}
         onKeyDown={(event) => {
@@ -45,6 +55,7 @@ export function Header({ openCart }: { openCart: MouseEventHandler<HTMLButtonEle
           </div>
           <div className={styles.actions}>
             <button
+              ref={cartRef}
               className={'iconButton ' + styles.cart}
               onClick={(event) => {
                 setVisible(false)
@@ -78,7 +89,7 @@ export function Header({ openCart }: { openCart: MouseEventHandler<HTMLButtonEle
           >
             {destinations.map((key) => (
               <a key={key} href={'#' + key} onClick={() => setVisible(false)}>
-                {copy[key]}
+                {key === 'how-to-order' ? copy.stepsTitle : copy[key]}
               </a>
             ))}
           </nav>

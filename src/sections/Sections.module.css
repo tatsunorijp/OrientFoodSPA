@@ -1,4 +1,5 @@
 .hero {
+  --fade-height: clamp(6rem, 9vw, 9rem);
   position: relative;
   isolation: isolate;
   display: flex;
@@ -6,25 +7,49 @@
   background: #111918;
   min-height: clamp(35rem, 43vw, 42rem);
   color: white;
-  padding-block: clamp(4rem, 5.7vw, 6rem);
+  padding-top: clamp(4rem, 5.7vw, 6rem);
+  padding-bottom: var(--fade-height);
 }
 .hero > img,
+.hero::before,
 .hero::after {
   position: absolute;
   inset: 0;
   z-index: -1;
   width: 100%;
   height: 100%;
+}
+.hero > img {
+  z-index: -2;
   object-fit: cover;
   object-position: 60% 50%;
 }
-.hero::after {
+.hero::before {
   content: '';
   background: linear-gradient(90deg, #071412e8 0%, #0c1919c9 30%, #10171685 50%, #111b1c0a 76%);
 }
+.hero::after {
+  content: '';
+  top: auto;
+  height: var(--fade-height);
+  background: linear-gradient(
+    to bottom,
+    rgba(251, 248, 242, 0) 0%,
+    rgba(251, 248, 242, 0.006) 7%,
+    rgba(251, 248, 242, 0.025) 15%,
+    rgba(251, 248, 242, 0.1) 30%,
+    rgba(251, 248, 242, 0.18) 40%,
+    rgba(251, 248, 242, 0.285) 50%,
+    rgba(251, 248, 242, 0.42) 60%,
+    rgba(251, 248, 242, 0.5) 65%,
+    rgba(251, 248, 242, 0.69) 75%,
+    rgba(251, 248, 242, 0.87) 85%,
+    rgba(251, 248, 242, 0.975) 94%,
+    rgba(251, 248, 242, 1) 100%
+  );
+}
 .hero :global(.eyebrow),
 .hero em,
-.strip svg,
 .location :global(.eyebrow) {
   color: var(--color-accent);
 }
@@ -51,78 +76,16 @@
 .hero a:is(:hover, :active) {
   background: var(--color-accent-soft);
 }
-.note {
-  margin-top: 1rem;
-  letter-spacing: 0.02em;
-  color: var(--color-background);
-  font-size: 0.84rem;
-}
-.strip,
 .location,
 .footer {
   background: var(--color-text);
   color: white;
 }
-.strip > div {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding-block: 1.35rem;
-}
-.strip > div > div {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.9rem;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--color-light);
-}
-.strip > div > div + div {
-  border-left: 1px solid #ffffff40;
-}
-.strip strong {
-  display: block;
-  color: white;
-  font-size: 0.96rem;
-}
-.about,
 .location > div {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
-}
-.about {
-  padding-bottom: 0;
-}
-.photo {
-  position: relative;
-}
-.photo img {
-  width: 100%;
-  aspect-ratio: 1.38;
-  object-fit: cover;
-  border-radius: var(--radius);
-}
-.photo span {
-  position: absolute;
-  right: -1rem;
-  bottom: -1rem;
-  width: 7rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--color-accent);
-  display: grid;
-  place-content: center;
-  text-align: center;
-  padding: 1rem;
-  outline: 1px dashed var(--color-accent-strong);
-  outline-offset: -0.55rem;
-  font: 1.12rem/1.15 var(--font-heading);
-  transform: rotate(-9deg);
-}
-.about p {
-  margin: 1.2rem 0 1.6rem;
 }
 .steps {
   padding-bottom: var(--section-space);
@@ -226,8 +189,8 @@
   gap: 1.5rem;
   flex-wrap: wrap;
 }
-.contact a {
-  border-color: var(--color-text);
+.contact > div {
+  gap: 26px;
 }
 .contact h2 {
   font-size: clamp(2.25rem, 4vw, 3.3rem);
@@ -238,11 +201,6 @@
 }
 .contact p {
   margin-top: 0.65rem;
-}
-.contact > div > div + div {
-  display: flex;
-  gap: 0.6rem;
-  flex-wrap: wrap;
 }
 .footer {
   padding: 2.3rem 0 calc(2.3rem + env(safe-area-inset-bottom));
@@ -263,12 +221,12 @@
   .hero {
     min-height: 35rem;
     align-items: end;
-    padding: 10.5rem 0 2.4rem;
+    padding-top: 10.5rem;
   }
   .hero > img {
     object-position: 70% center;
   }
-  .hero::after {
+  .hero::before {
     background: linear-gradient(0deg, #071917fb 0%, #071917d6 44%, #081915ad 72%, #09161210 100%);
   }
   .hero h1 {
@@ -282,38 +240,9 @@
     letter-spacing: 0.105em;
     font-size: 0.72rem;
   }
-  .note {
-    font-size: 0.8rem;
-  }
-  .strip > div {
-    width: calc(100% - 1rem);
-    padding-block: 1rem;
-  }
-  .strip > div > div {
-    font-size: 0.75rem;
-    gap: 0.4rem;
-    text-align: center;
-    flex-direction: column;
-    justify-content: start;
-    padding-inline: 0.2rem;
-    text-wrap: balance;
-  }
-  .strip strong {
-    font-size: 0.84rem;
-  }
-  .strip svg {
-    width: 1.5rem;
-  }
-  .about,
   .location > div,
   .steps ol {
     grid-template-columns: 1fr;
-  }
-  .photo span {
-    width: 5.9rem;
-    font-size: 0.92rem;
-    right: -0.4rem;
-    bottom: -0.65rem;
   }
   .steps ol {
     gap: 0;

@@ -11,7 +11,7 @@ export const orderTemplate = `
 💰 *{amountLabel}:* {subtotal}
 🛵 *Modalidad:* {deliveryMethod}
 💳 *Pago:* {paymentMethod}
-💵 *Vuelto:* {changeAmount}
+💵 *Paga con:* {changeAmount}
 📝 *Observaciones:*
 {notes}
 `

@@ -5,7 +5,9 @@ export type Change = { id: string; delta: 1 | -1 }
 export const storageKey = 'orient-food-cart'
 export const maxQuantity = 99
 
-export function cartReducer(cart: Cart, { id, delta }: Change): Cart {
+export function cartReducer(cart: Cart, action: Change | 'clear'): Cart {
+  if (action === 'clear') return {}
+  const { id, delta } = action
   if (!products.some((product) => product.id === id)) return cart
   const current = cart[id] ?? 0
   const quantity = Math.max(0, Math.min(maxQuantity, current + delta))

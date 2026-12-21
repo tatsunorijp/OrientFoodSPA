@@ -6,9 +6,9 @@ The app uses React, strict TypeScript, Vite and CSS Modules. All customer-facing
 
 ## Features
 
-- Browse 18 dishes across five categories and search names and descriptions without accents.
-- Keep cart quantities across visits and review prices in Paraguayan guaranis.
-- Choose pickup or delivery, select cash or bank transfer and request change when paying in cash.
+- Browse 21 menu options in independently collapsible horizontal rows. Swipe, use the arrow buttons or focus a row and press the left and right arrow keys.
+- Keep cart quantities across visits until a valid order opens WhatsApp. Review prices in Paraguayan guaranis.
+- Choose pickup or delivery, select cash or bank transfer and optionally specify the amount tendered in cash.
 - Check opening hours in the restaurant’s time zone and prepare an editable WhatsApp order.
 
 ## Local setup
@@ -40,33 +40,43 @@ npm run preview
 - `npm run format` applies Prettier.
 - Vitest runs the domain and React Testing Library tests next to their implementations.
 - Playwright builds the app, starts its own preview on port 4173 and exercises desktop Chromium and mobile WebKit with the device in Tokyo. Keep that port free. WhatsApp requests are intercepted locally. The tests never send messages.
-- The normal production build writes static files to `dist/`. Serve only that directory with Cloudflare Workers Static Assets when publication is approved. No service configuration or deployment is included.
+- The production build writes static files to `dist/`. Vite's relative base (`./`) keeps assets under the repository path on GitHub Pages.
 - For a clean check, copy only `src/`, `e2e/`, `index.html`, `package.json`, `package-lock.json`, `tsconfig.json`, the three tool configuration files and the Prettier settings into an empty directory. Repeat setup and verification there. Check the output for unexpected documents, original artwork or fonts. No import step or reference files are required.
 
-For a manual check, verify that the menu is always visible and all five categories start collapsed. Expand Combos using the chevron. Add two Combo Mixto orders and one Gyoza. Expect three items and G$ 230.000 after reloading. Check search with `salmon`, category changes, keyboard focus, Escape, the location reminder when switching from pickup to delivery, both payment methods and out-of-hours messaging. Review the layout on a small phone and a desktop. Check the logo, focus rings, Spanish punctuation and price formatting. Use the intercepted tests to inspect the order link without contacting the restaurant.
+For a manual check, start with an empty cart. Combos, Sushis and Calientes should be open. Scroll Sushis, collapse Combos and add one of each Harumaki portion. Sushis should stay in place. Expect three items and G$ 83.000 after reloading. Remove the four-piece portion and check for two items and G$ 55.000. Empty the cart and check that the floating order button disappears. Test keyboard focus, Escape, the location reminder when switching from pickup to delivery, both payment methods and out-of-hours messaging. Review the layout on a small phone and a desktop. Check the logo, focus rings, Spanish punctuation and price formatting. Use the intercepted tests to inspect the order link without contacting the restaurant.
+
+## GitHub Pages staging
+
+Use [the staging site](https://tatsunorijp.github.io/OrientFoodSPA/) for technical demonstrations and testing only. Do not send real customer orders or use it for commercial production. Production hosting will be configured separately.
+
+`main` is the stable branch. Each push to `develop` runs **Deploy Orient Food SPA** on GitHub Actions. It installs dependencies with `npm ci`, runs lint and unit tests, then type-checks and builds the app. Only `dist/` is deployed, and only if all checks pass.
+
+- **Setup** — In [Settings → Pages](https://github.com/tatsunorijp/OrientFoodSPA/settings/pages), set **Source** to **GitHub Actions**. In [Settings → Environments](https://github.com/tatsunorijp/OrientFoodSPA/settings/environments), open or create `github-pages`. Under **Deployment branches and tags**, choose **Selected branches and tags** and add a branch rule for `develop`.
+- **Manual deployment** — In [Actions](https://github.com/tatsunorijp/OrientFoodSPA/actions), open the latest `develop` run and choose **Re-run all jobs** to redeploy that commit. GitHub only shows **Run workflow** when the workflow file also exists on the default branch. If available, select `develop` there. Other branches are skipped.
+- **Troubleshooting** — Open the failed job in Actions and inspect the first failing step. Reproduce build failures with the commands above and push fixes to `develop`. For deployment failures, check the Pages source and environment rule, then re-run all jobs to rebuild the artifact.
 
 ## Editing the menu and restaurant
 
-- `src/data/catalog.ts` holds five categories and 18 products. Keep IDs unique and stable. Category numbers are zero-based indexes into the category array. Prices are whole guaranis. Each tile selects a square in the four-by-four image sheet, numbered 0 through 15 from left to right, then top to bottom. Spring roll sizes share the last image.
+- `src/data/catalog.ts` defines the display order of the categories and the 21 products across Combos, Sushis, Calientes and Salsas. Empty categories stay hidden. Keep IDs unique and stable. Prices are whole guaranis. The image field takes an imported WebP photo. The three Harumaki portions share a photo and have separate IDs.
 - `src/data/copy.ts` and `src/data/faq.ts` contain the localized interface and FAQ. Preserve voseo and review all customer-facing text after editing.
-- Edit `orderTemplate` in `src/config/whatsapp.ts` to change the WhatsApp greeting, labels, icons, spacing and field order. Preserve the placeholder names inside braces. The line containing `{changeAmount}` is omitted unless a cash customer requests change. Keep `{notes}` directly below its heading. Both lines are omitted when notes are empty. The `{amountLabel}` placeholder displays the final total for pickup and the subtotal before delivery fees for delivery. Customers share their delivery location in the WhatsApp chat after sending the order.
+- Edit `orderTemplate` in `src/config/whatsapp.ts` to change the WhatsApp greeting, labels, icons, spacing and field order. Preserve the placeholder names inside braces. The line containing `{changeAmount}` is omitted unless a cash customer enters the amount they will pay with. Keep `{notes}` directly below its heading. Both lines are omitted when notes are empty. The `{amountLabel}` placeholder displays the final total for pickup and the subtotal before delivery fees for delivery. Customers share their delivery location in the WhatsApp chat after sending the order.
 - `src/config/restaurant.ts` contains the international WhatsApp number (digits only), Instagram handle, pickup venue, location, time zone, currency and delivery estimate. The directions URL searches for the venue by name. Update the local phone formatter if the national numbering pattern changes.
 - Opening days use ISO weekdays, Monday 1 through Sunday 7, in one continuous range. Use 24-hour HH:mm strings for a single same-day shift. The opening time is inclusive and closing time exclusive. Both the visible schedule and status use this configuration. An out-of-hours warning still allows ordering.
 - `src/features/cart/` stores only product IDs and integer quantities from 1 through 99 under `orient-food-cart`. Zero removes a line. Storage failures leave the in-memory cart usable. Names, payment details and notes are never written to local storage. The subtotal uses current catalog prices and excludes delivery.
 - `src/assets/brand/` contains the transparent sRGB logo and flower exported from the supplied artwork. The original lettering is part of the logo. The site uses Georgia and system fonts. Do not add Marisa or Sofia Pro until web rights are documented. Keep any required license notices with authorized files.
-- `src/assets/images/` contains AI-generated illustrative images for the hero, preparation scene and catalog. These do not document the restaurant, its employees or actual dishes. Replace them with approved photos and update the image descriptions and footer disclosure together.
+- `src/assets/images/` contains the illustrative hero image and 19 product photos extracted from the restaurant’s menu PDF. Keep the two additional sauces separate and check portions and prices against the menu when updating photos.
 - `src/shared/styles/tokens.css` defines the color palette, type and spacing. Feature styles live beside their components.
 
 ## Before publication
 
 Treat the imported business details as provisional. Obtain restaurant approval for each item.
 
-- [ ] Actual dish and kitchen photos, usage rights and image descriptions
+- [ ] Hero and dish photos, usage rights and image descriptions
 - [ ] Logo proportions, colors, small-screen legibility, favicon and font permissions
 - [ ] Pickup at the Hotel Orient Palace reception, exact map pin and directions link. The current map is illustrative.
 - [ ] Introductory copy, FAQ, allergy guidance, payment terms and confirmation instructions
 - [ ] Product descriptions, portions, availability and prices
-- [ ] Tuesday through Saturday, 19:00 to 22:00 in America/Asuncion, including holiday exceptions
+- [ ] Wednesday through Saturday, 19:00 to 22:00 in America/Asuncion, including holiday exceptions
 - [ ] WhatsApp 595972515496 and Instagram @orientfoodcty
-- [ ] Delivery area and indicative G$ 5.000 to G$ 10.000 fee, confirmed separately by the restaurant
+- [ ] Delivery area and indicative G$ 5.000 to G$ 15.000 fee, confirmed separately by the restaurant
 - [ ] Clean installation, production build, browser tests and visual review on actual devices

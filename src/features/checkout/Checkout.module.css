@@ -2,71 +2,94 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.7rem;
-  font-size: 1.2rem;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 1.25rem;
   font-weight: 750;
-  margin: 1rem 0 0.4rem;
+  font-variant-numeric: tabular-nums;
+  padding-top: 18px;
+}
+.form p,
+.form small {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
 }
 .form p {
-  font-size: 0.875rem;
+  margin-top: 10px;
 }
 .form h3 {
-  margin: 1.4rem 0 0.75rem;
-}
-.form label,
-.form legend {
-  display: block;
-  font-size: 0.9rem;
-  font-weight: 650;
+  margin-top: 20px;
+  font: 1.5rem/1.2 var(--font-heading);
 }
 .form > label,
 .form fieldset {
-  margin: 1rem 0;
-  border: none;
+  display: block;
+  margin: 18px 0 0;
+  border: 0;
   padding: 0;
   min-width: 0;
+  font-weight: 650;
 }
-.form :global(.field) {
-  display: block;
-  margin-top: 0.35rem;
-  font-size: 1rem;
-  font-weight: 400;
+.form legend {
+  padding: 0;
+  margin-bottom: 9px;
 }
 .methods {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.6rem;
-  margin-top: 0.35rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 .methods label {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.7rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  position: relative;
+  padding: 12px 4px;
+  border: 1px solid var(--color-option-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-control);
+  text-align: center;
+  font-weight: 500;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 .methods label:has(:checked) {
-  background: var(--color-primary-soft);
-  border-color: var(--color-primary);
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-surface);
 }
 .methods input {
-  accent-color: var(--color-primary);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   margin: 0;
-  width: 1.1rem;
-  height: 1.1rem;
+  opacity: 0;
+  cursor: pointer;
 }
-.form textarea {
+.methods label:has(:focus-visible) {
+  outline: 3px solid var(--color-accent-strong);
+  outline-offset: 3px;
+}
+.form :global(.field) {
+  display: block;
+  min-height: 50px;
+  margin-top: 7px;
+  padding: 12px 15px;
+  border-color: var(--color-control-border);
+  border-radius: 15px;
+  background: var(--color-control);
+  font-size: max(1rem, 16px);
+  font-weight: 400;
+  line-height: 1.45;
+  scroll-margin-block: 2rem;
+}
+.form textarea:global(.field) {
   resize: vertical;
+  min-height: 96px;
 }
-.form input:disabled {
-  background: var(--color-line);
-  border-color: var(--color-line);
-  cursor: not-allowed;
-}
+.form :global(.field)::placeholder,
 .select select:invalid {
-  color: var(--color-text-muted);
+  color: var(--color-placeholder);
+  opacity: 1;
 }
 .select {
   display: block;
@@ -79,11 +102,48 @@
   top: 50%;
   transform: translateY(-50%);
 }
-.select select {
+.select select:global(.field) {
   appearance: none;
   padding-right: 2.7rem;
 }
-.form button {
+.form :global(.field):focus {
+  outline: 2px solid transparent;
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 19%, transparent);
+}
+.form :global(.field):disabled {
+  background: var(--color-disabled);
+  border-color: var(--color-disabled-border);
+  color: var(--color-disabled-text);
+  opacity: 1;
+  cursor: not-allowed;
+}
+.form :global(.field)[aria-invalid='true'],
+.methods label:has([aria-invalid='true']) {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-error) 12%, transparent);
+}
+.form .error {
+  display: block;
+  margin-top: 5px;
+  color: var(--color-error);
+}
+.form .submit {
   width: 100%;
-  margin-bottom: 0.7rem;
+  min-height: 52px;
+  margin-top: 22px;
+  padding: 14px 12px;
+  background: var(--color-primary);
+  font-size: 1rem;
+  font-weight: 650;
+}
+@media (hover: hover) and (pointer: fine) {
+  .form .submit:enabled:hover {
+    background: var(--color-primary-hover);
+  }
+}
+.form .submit:enabled:active {
+  background: var(--color-primary-hover);
+  transform: translateY(1px);
 }

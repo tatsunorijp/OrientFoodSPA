@@ -1,0 +1,58 @@
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 100%;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 12px 23px;
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-pill);
+  font: 650 1rem/1.3 var(--font-body);
+  transition:
+    background-color 0.16s,
+    color 0.16s;
+  touch-action: manipulation;
+}
+.whatsapp {
+  background: var(--color-text);
+  color: white;
+}
+.instagram {
+  color: var(--color-text);
+  background: transparent;
+}
+@media (hover: hover) {
+  .whatsapp:hover {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+  }
+  .instagram:hover {
+    background: var(--color-background);
+  }
+}
+.link:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 3px white;
+}
+.link:active {
+  background: var(--color-primary-hover);
+  color: white;
+}
+@media (max-width: 650px) {
+  .social {
+    width: 100%;
+    gap: 10px;
+  }
+  .link {
+    flex: 1 1 145px;
+    padding-inline: 10px;
+    gap: 7px;
+  }
+}

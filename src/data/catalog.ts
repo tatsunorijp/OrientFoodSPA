@@ -1,163 +1,220 @@
-export const categories = [
-  'Combos',
-  'Sushi y uramaki',
-  'Temaki y niguiri',
-  'Platos calientes',
-  'Entradas',
-]
+import comboFrio from '../assets/images/combo-frio.webp'
+import comboMixto from '../assets/images/combo-mixto.webp'
+import comboHot from '../assets/images/combo-hot.webp'
+import comboSalmon from '../assets/images/combo-salmon.webp'
+import sushiVerduras from '../assets/images/sushi-verduras.webp'
+import uramakiSalmon from '../assets/images/uramaki-salmon.webp'
+import uramakiVerduras from '../assets/images/uramaki-verduras.webp'
+import uramakiRucula from '../assets/images/uramaki-rucula.webp'
+import nigiri from '../assets/images/nigiri.webp'
+import temaki from '../assets/images/temaki.webp'
+import hot from '../assets/images/hot.webp'
+import topHot from '../assets/images/top-hot.webp'
+import miniKatsu from '../assets/images/mini-katsu.webp'
+import gyoza from '../assets/images/gyoza.webp'
+import karaage from '../assets/images/karaage.webp'
+import yakisoba from '../assets/images/yakisoba.webp'
+import harumaki from '../assets/images/harumaki.webp'
+import roja from '../assets/images/roja.webp'
+import tare from '../assets/images/tare.webp'
+
+export const categories = ['Combos', 'Sushis', 'Calientes', 'Salsas'] as const
+export type Category = (typeof categories)[number]
 
 export interface Product {
   id: string
-  category: number
+  category: Category
   name: string
   price: number
-  description: string
-  tile: number
+  description?: string
+  portion?: string
+  image: string
 }
+
+const harumakiDescription = 'Rollito primavera de verduras. Cada porción incluye 1 salsa agridulce.'
 
 export const products: Product[] = [
   {
-    id: 'mixed',
-    category: 0,
-    name: 'Combo Mixto',
+    id: 'combo-frio',
+    category: 'Combos',
+    name: 'Combo frío',
     price: 100000,
-    description: '4 uramaki salmón, 4 rúcula con tomate seco, 3 niguiri y 8 hot philadelphia.',
-    tile: 0,
+    description:
+      '4 uramakis de salmón, 4 uramakis de rúcula con tomate seco, 3 nigiris y 1 temaki.',
+    image: comboFrio,
   },
   {
-    id: 'hot',
-    category: 0,
-    name: 'Combo Caliente',
-    price: 125000,
-    description: '5 gyoza, 9 Top Hot Philadelphia y 9 Hot Philadelphia.',
-    tile: 1,
+    id: 'mixed',
+    category: 'Combos',
+    name: 'Combo mixto',
+    price: 110000,
+    portion: '19 piezas · calientes y frías',
+    description:
+      '4 uramakis de salmón, 4 uramakis de rúcula con tomate seco, 3 nigiris y 8 Hot Philadelphia.',
+    image: comboMixto,
+  },
+  {
+    id: 'combo-hot',
+    category: 'Combos',
+    name: 'Combo Hot',
+    price: 100000,
+    portion: '20 piezas de Top Hot',
+    image: comboHot,
   },
   {
     id: 'salmon-lovers',
-    category: 0,
+    category: 'Combos',
     name: 'Combo Salmon Lovers',
     price: 110000,
-    description: '8 uramaki salmón, 1 temaki y 3 niguiri.',
-    tile: 2,
+    description: '8 uramakis de salmón, 1 temaki y 3 nigiris.',
+    image: comboSalmon,
   },
   {
     id: 'vegetable-sushi',
-    category: 1,
+    category: 'Sushis',
     name: 'Sushi de verduras',
     price: 35000,
-    description: 'Sushi con verduras.',
-    tile: 3,
+    portion: '8 unidades',
+    description: 'Rolls con alga por fuera y relleno de verduras.',
+    image: sushiVerduras,
   },
   {
-    id: 'salmon-sushi',
-    category: 1,
-    name: 'Sushi de salmón',
+    id: 'uramaki-salmon',
+    category: 'Sushis',
+    name: 'Uramaki de salmón',
     price: 45000,
-    description: 'Sushi con salmón.',
-    tile: 4,
+    portion: '8 unidades',
+    description: 'Salmón y queso crema, con arroz por fuera.',
+    image: uramakiSalmon,
   },
   {
-    id: 'california',
-    category: 1,
-    name: 'Uramaki California',
-    price: 45000,
-    description: '8 unidades.',
-    tile: 5,
+    id: 'uramaki-verduras',
+    category: 'Sushis',
+    name: 'Uramaki de verduras',
+    price: 35000,
+    portion: '8 unidades',
+    description: 'Verduras, arroz por fuera y sésamo.',
+    image: uramakiVerduras,
   },
   {
     id: 'arugula',
-    category: 1,
-    name: 'Uramaki rúcula con tomate seco',
+    category: 'Sushis',
+    name: 'Uramaki de rúcula con tomate seco',
     price: 40000,
-    description: 'Una combinación de sabores.',
-    tile: 6,
-  },
-  {
-    id: 'sunset',
-    category: 1,
-    name: 'Sunset Roll',
-    price: 50000,
-    description: 'Salmón, queso crema y aguacate.',
-    tile: 7,
-  },
-  {
-    id: 'temaki',
-    category: 2,
-    name: 'Temaki',
-    price: 40000,
-    description: '1 unidad.',
-    tile: 8,
+    portion: '8 unidades',
+    description: 'Rúcula, tomate seco y queso crema.',
+    image: uramakiRucula,
   },
   {
     id: 'nigiri',
-    category: 2,
-    name: 'Niguiri',
-    price: 14000,
-    description: '2 unidades. Arroz de sushi cubierto con salmón y wasabi.',
-    tile: 9,
+    category: 'Sushis',
+    name: 'Nigiri sushi',
+    price: 15000,
+    portion: '2 unidades',
+    description: 'Arroz de sushi cubierto con salmón y wasabi.',
+    image: nigiri,
   },
   {
-    id: 'katsu',
-    category: 2,
-    name: 'Katsu-Temaki',
-    price: 50000,
-    description: 'Temaki estilo katsu.',
-    tile: 10,
+    id: 'temaki',
+    category: 'Sushis',
+    name: 'Temaki',
+    price: 40000,
+    description: 'Cono de alga con salmón y queso crema.',
+    image: temaki,
   },
   {
-    id: 'yakisoba',
-    category: 3,
-    name: 'Yakisoba',
+    id: 'hot-philadelphia',
+    category: 'Calientes',
+    name: 'Hot Philadelphia',
     price: 45000,
-    description: 'Fideos salteados con verduras. Unidades limitadas.',
-    tile: 11,
-  },
-  {
-    id: 'karaage',
-    category: 3,
-    name: 'Karaage',
-    price: 35000,
-    description: 'Pollo frito al estilo japonés.',
-    tile: 12,
+    portion: '9 a 10 unidades',
+    description: 'Roll empanizado con salmón y queso crema.',
+    image: hot,
   },
   {
     id: 'top-hot',
-    category: 3,
+    category: 'Calientes',
     name: 'Top Hot Philadelphia',
     price: 50000,
-    description: '9 unidades.',
-    tile: 13,
+    portion: '9 a 10 unidades',
+    description: 'Hot Philadelphia con queso crema y cebollín encima.',
+    image: topHot,
+  },
+  {
+    id: 'mini-katsu',
+    category: 'Calientes',
+    name: 'Mini Katsu Temaki',
+    price: 50000,
+    portion: '4 unidades',
+    description: 'Mini temakis empanizados y fritos.',
+    image: miniKatsu,
   },
   {
     id: 'gyoza',
-    category: 4,
+    category: 'Calientes',
     name: 'Gyoza',
     price: 30000,
-    description: '5 unidades.',
-    tile: 14,
+    portion: '5 unidades',
+    description: 'Empanaditas japonesas hechas a mano.',
+    image: gyoza,
+  },
+  {
+    id: 'karaage',
+    category: 'Calientes',
+    name: 'Karaage',
+    price: 35000,
+    description: 'Pollo frito.',
+    image: karaage,
+  },
+  {
+    id: 'yakisoba',
+    category: 'Calientes',
+    name: 'Yakisoba',
+    price: 45000,
+    portion: 'Unidades limitadas diariamente',
+    description: 'Fideos salteados con carne y verduras.',
+    image: yakisoba,
   },
   {
     id: 'spring-rolls-2',
-    category: 4,
+    category: 'Calientes',
     name: 'Harumaki · 2 unidades',
     price: 15000,
-    description: 'Rollitos primavera de verduras.',
-    tile: 15,
+    description: harumakiDescription,
+    image: harumaki,
   },
   {
     id: 'spring-rolls-4',
-    category: 4,
+    category: 'Calientes',
     name: 'Harumaki · 4 unidades',
     price: 28000,
-    description: 'Rollitos primavera de verduras.',
-    tile: 15,
+    description: harumakiDescription,
+    image: harumaki,
   },
   {
     id: 'spring-rolls-6',
-    category: 4,
+    category: 'Calientes',
     name: 'Harumaki · 6 unidades',
     price: 40000,
-    description: 'Rollitos primavera de verduras.',
-    tile: 15,
+    description: harumakiDescription,
+    image: harumaki,
+  },
+  {
+    id: 'roja',
+    category: 'Salsas',
+    name: 'Agridulce roja',
+    price: 8000,
+    portion: 'Por porción',
+    description: 'Salsa adicional.',
+    image: roja,
+  },
+  {
+    id: 'tare',
+    category: 'Salsas',
+    name: 'Agridulce Tare',
+    price: 8000,
+    portion: 'Por porción',
+    description: 'Salsa adicional.',
+    image: tare,
   },
 ]
