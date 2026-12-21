@@ -40,20 +40,21 @@ npm run preview
 - `npm run format` applies Prettier.
 - Vitest runs the domain and React Testing Library tests next to their implementations.
 - Playwright builds the app, starts its own preview on port 4173 and exercises desktop Chromium and mobile WebKit with the device in Tokyo. Keep that port free. WhatsApp requests are intercepted locally. The tests never send messages.
-- The production build writes static files to `dist/`. Vite's relative base (`./`) keeps assets under the repository path on GitHub Pages.
+- `npm run build` checks TypeScript and writes the production files to `dist/`.
 - For a clean check, copy only `src/`, `e2e/`, `index.html`, `package.json`, `package-lock.json`, `tsconfig.json`, the three tool configuration files and the Prettier settings into an empty directory. Repeat setup and verification there. Check the output for unexpected documents, original artwork or fonts. No import step or reference files are required.
 
 For a manual check, start with an empty cart. Combos, Sushis and Calientes should be open. Scroll Sushis, collapse Combos and add one of each Harumaki portion. Sushis should stay in place. Expect three items and G$ 83.000 after reloading. Remove the four-piece portion and check for two items and G$ 55.000. Empty the cart and check that the floating order button disappears. Test keyboard focus, Escape, the location reminder when switching from pickup to delivery, both payment methods and out-of-hours messaging. Review the layout on a small phone and a desktop. Check the logo, focus rings, Spanish punctuation and price formatting. Use the intercepted tests to inspect the order link without contacting the restaurant.
 
-## GitHub Pages staging
+## Checks and deployment
 
-Use [the staging site](https://tatsunorijp.github.io/OrientFoodSPA/) for technical demonstrations and testing only. Do not send real customer orders or use it for commercial production. Production hosting will be configured separately.
+GitHub Actions runs [Check Orient Food SPA](.github/workflows/ci.yml) on pushes to `develop` and on pull requests targeting `develop` or `main`. It installs dependencies with `npm ci`, runs ESLint and Vitest, then checks TypeScript and builds the app. You can also run the checks manually from [Actions](https://github.com/tatsunorijp/OrientFoodSPA/actions/workflows/ci.yml).
 
-`main` is the stable branch. Each push to `develop` runs **Deploy Orient Food SPA** on GitHub Actions. It installs dependencies with `npm ci`, runs lint and unit tests, then type-checks and builds the app. Only `dist/` is deployed, and only if all checks pass.
+Cloudflare Workers Builds runs independently of GitHub Actions. It runs `npm run build` and serves the files in `dist/` using [wrangler.jsonc](wrangler.jsonc).
 
-- **Setup** — In [Settings → Pages](https://github.com/tatsunorijp/OrientFoodSPA/settings/pages), set **Source** to **GitHub Actions**. In [Settings → Environments](https://github.com/tatsunorijp/OrientFoodSPA/settings/environments), open or create `github-pages`. Under **Deployment branches and tags**, choose **Selected branches and tags** and add a branch rule for `develop`.
-- **Manual deployment** — In [Actions](https://github.com/tatsunorijp/OrientFoodSPA/actions), open the latest `develop` run and choose **Re-run all jobs** to redeploy that commit. GitHub only shows **Run workflow** when the workflow file also exists on the default branch. If available, select `develop` there. Other branches are skipped.
-- **Troubleshooting** — Open the failed job in Actions and inspect the first failing step. Reproduce build failures with the commands above and push fixes to `develop`. For deployment failures, check the Pages source and environment rule, then re-run all jobs to rebuild the artifact.
+- **Previews** — Pushes to branches other than `main` run `npx wrangler preview`. Open the preview link in the Cloudflare comment on the pull request. Use it for testing only and avoid sending real orders via WhatsApp.
+- **Production** — Review the preview and checks before merging `develop` into `main`. Each push to `main` triggers a fresh build and deploys the [live menu](https://orient-food-spa.tatsunoripai.workers.dev/).
+
+If a Cloudflare build fails, open the **Workers Builds** check for the commit and inspect the first failing step. Rerunning GitHub Actions only repeats the checks.
 
 ## Editing the menu and restaurant
 
