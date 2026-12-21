@@ -47,7 +47,14 @@ For a manual check, start with an empty cart. Combos, Sushis and Calientes shoul
 
 ## Checks and deployment
 
-GitHub Actions runs [Check Orient Food SPA](.github/workflows/ci.yml) on pushes to `develop` and on pull requests targeting `develop` or `main`. It installs dependencies with `npm ci`, runs ESLint and Vitest, then checks TypeScript and builds the app. You can also run the checks manually from [Actions](https://github.com/tatsunorijp/OrientFoodSPA/actions/workflows/ci.yml).
+GitHub Actions runs [Check Orient Food SPA](.github/workflows/ci.yml) on every pull request and on pushes to `develop`. It installs dependencies with `npm ci`, runs ESLint and Vitest, then checks TypeScript and builds the app. You can also run the checks manually from [Actions](https://github.com/tatsunorijp/OrientFoodSPA/actions/workflows/ci.yml).
+
+The repository rulesets require a pull request and a passing `CI (pull_request)` check for both `develop` and `main`. A push or manual run cannot satisfy that check.
+
+1. Open a pull request from your working branch into `develop`. Review the changes and merge after CI passes.
+2. To release, open a pull request from this repository’s `develop` branch into `main`. The [Release from develop](.github/workflows/release-source.yml) check rejects other branches and forks, including forks with a branch named `develop`.
+
+Keep the required check names in sync with the [repository rulesets](https://github.com/tatsunorijp/OrientFoodSPA/settings/rules).
 
 Cloudflare Workers Builds runs independently of GitHub Actions. It runs `npm run build` and serves the files in `dist/` using [wrangler.jsonc](wrangler.jsonc).
 

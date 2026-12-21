@@ -1,0 +1,24 @@
+name: Check release source
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions: {}
+
+jobs:
+  release-source:
+    name: Release from develop
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require develop from this repository
+        run: |
+          if ! jq -e '
+            .pull_request.head.ref == "develop" and
+            .pull_request.head.repo.id == .repository.id and
+            .repository.id != null
+          ' "$GITHUB_EVENT_PATH" > /dev/null; then
+            echo "::error::Only the develop branch of this repository can merge into main. Target develop first."
+            exit 1
+          fi
