@@ -1,6 +1,7 @@
 {
   "name": "orient-food-spa",
   "compatibility_date": "2026-12-17",
+  "previews": {},
   "assets": {
     "directory": "./dist"
   }
